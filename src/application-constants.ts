@@ -150,7 +150,7 @@ export const NETWORK_SSL_TRUST_ALL_KEY = 'network_ssl_trustAll'
 // FedRAMP
 export const FEDRAMP_MODE_KEY = 'fedramp_mode'
 // TODO: confirm the approved FedRAMP Polaris hostname allowlist (SIGINT-6611, open question 11.2)
-export const FEDRAMP_ALLOWED_POLARIS_DOMAIN_PATTERNS = ['poc.polaris.blackduck.com']
+export const FEDRAMP_ALLOWED_POLARIS_DOMAIN_PATTERNS = ['polaris.blackduck-fedramp.com']
 export const FEDRAMP_MAC_INTEL_UNSUPPORTED_ERROR = 'FedRAMP mode is enabled: macOS Intel runners are not supported by the FIPS Bridge CLI. Use a macOS ARM, Linux or Windows runner.'
 export const FEDRAMP_ALLOWED_COMMAND_FLAGS = ['--stage', '--input', '--diagnostics']
 export const FEDRAMP_TOKEN_ARGUMENT_ERROR = 'FedRAMP mode is enabled: tokens must not be passed as Bridge CLI command-line arguments. Only --stage, --input and --diagnostics are allowed.'
