@@ -121,18 +121,19 @@ describe('getGitHubClientServiceInstance()', () => {
     await GitHubClientServiceFactory.getGitHubClientServiceInstance()
 
     expect(infoSpy).toHaveBeenCalledWith(expect.stringContaining('GitHub Enterprise version: 3.21.2'))
-    expect(infoSpy).toHaveBeenCalledWith('GitHub Enterprise Version is supported')
+    expect(infoSpy).toHaveBeenCalledWith('GitHub Enterprise Server version 3.21.2 is verified')
   })
 
   it('should log unsupported version message when version is not supported', async () => {
     process.env['GITHUB_API_URL'] = 'https://api.example.com'
     jest.spyOn(GitHubClientServiceFactory, 'fetchVersion').mockResolvedValueOnce('3.20.1')
     const infoSpy = jest.spyOn(core, 'info').mockImplementation()
+    const warningSpy = jest.spyOn(core, 'warning').mockImplementation()
 
     await GitHubClientServiceFactory.getGitHubClientServiceInstance()
 
     expect(infoSpy).toHaveBeenCalledWith(expect.stringContaining('GitHub Enterprise version: 3.20.1'))
-    expect(infoSpy).toHaveBeenCalledWith('Proceeding with default REST API version')
+    expect(warningSpy).toHaveBeenCalledWith(expect.stringContaining('is not in the verified version list'))
   })
 
   it('should always log supported versions list', async () => {
@@ -157,8 +158,8 @@ describe('getGitHubClientServiceInstance()', () => {
 
     // Should log full version (3.22.7)
     expect(infoSpy).toHaveBeenCalledWith(expect.stringContaining('GitHub Enterprise version: 3.22.7'))
-    // Should be supported (because major.minor 3.22 is in the list)
-    expect(infoSpy).toHaveBeenCalledWith('GitHub Enterprise Version is supported')
+    // Should be verified (because major.minor 3.22 is in the list)
+    expect(infoSpy).toHaveBeenCalledWith('GitHub Enterprise Server version 3.22.7 is verified')
   })
 
   it('should return GithubClientServiceV1 for version 3.15.0 (supported)', async () => {
