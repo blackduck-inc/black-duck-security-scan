@@ -142,7 +142,7 @@ describe('getGitHubClientServiceInstance()', () => {
 
     await GitHubClientServiceFactory.getGitHubClientServiceInstance()
 
-    expect(infoSpy).toHaveBeenCalledWith(expect.stringContaining('Supported versions:'))
+    expect(infoSpy).toHaveBeenCalledWith(expect.stringContaining('Verified versions:'))
     expect(infoSpy).toHaveBeenCalledWith(expect.stringContaining('3.18'))
     expect(infoSpy).toHaveBeenCalledWith(expect.stringContaining('3.21'))
     expect(infoSpy).toHaveBeenCalledWith(expect.stringContaining('3.22'))

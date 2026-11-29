@@ -1201,7 +1201,7 @@ exports.GitHubClientServiceFactory = {
                 const version = yield this.fetchVersion(githubApiUrl);
                 const [major, minor] = version.split('.').slice(0, 2);
                 const majorMinorVersion = major.concat('.').concat(minor);
-                (0, core_1.info)(`GitHub Enterprise version: ${version}, Supported versions: ${this.SUPPORTED_VERSIONS_V1}`);
+                (0, core_1.info)(`GitHub Enterprise version: ${version}, Verified versions: ${this.SUPPORTED_VERSIONS_V1}`);
                 // When there is contract change use if-else/switch-case and handle v1/v2 based on supported versions
                 if (this.SUPPORTED_VERSIONS_V1.includes(majorMinorVersion)) {
                     (0, core_1.info)(`GitHub Enterprise Version is supported`);
