@@ -22,6 +22,11 @@ import * as path from 'path'
 import * as toolCacheLocal from '../../../src/blackduck-security-action/tool-cache-local'
 
 const fs = require('fs')
+// These tests assign directly to fs functions; restore them so they do not leak into other suites
+const originalLstatSync = fs.lstatSync
+afterAll(() => {
+  fs.lstatSync = originalLstatSync
+})
 
 let tempPath = '/temp'
 

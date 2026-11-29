@@ -45,6 +45,11 @@ afterAll(() => {
 })
 
 const fs = require('fs')
+// This test assigns directly to fs.existsSync; restore it so it does not leak into other suites
+const originalExistsSync = fs.existsSync
+afterAll(() => {
+  fs.existsSync = originalExistsSync
+})
 mock('fs')
 
 test('Test getFormattedCommandForPolaris', () => {

@@ -202,4 +202,6 @@ it('should return rate limit error and retry while upload sarif report', async f
 
 afterEach(() => {
   process.env = originalEnv
+  // fs is shared across test files, so restore the readFileSync spies to avoid leaking into other suites
+  jest.restoreAllMocks()
 })

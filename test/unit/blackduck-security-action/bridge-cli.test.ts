@@ -19,12 +19,23 @@ const ioUtils = require('@actions/io/lib/io-util')
 mock('@actions/io/lib/io-util')
 
 const path = require('path')
+// These tests assign directly to path.join; restore it so it does not leak into other suites
+const originalPathJoin = path.join
+afterAll(() => {
+  path.join = originalPathJoin
+})
 mock('path')
 
 const ex = require('@actions/exec')
 mock('@actions/exec')
 
 const fs = require('fs')
+// These tests assign directly to fs functions; restore them so they do not leak into other suites
+const originalFsFunctions = {existsSync: fs.existsSync, renameSync: fs.renameSync}
+afterAll(() => {
+  fs.existsSync = originalFsFunctions.existsSync
+  fs.renameSync = originalFsFunctions.renameSync
+})
 mock('fs')
 
 beforeEach(() => {
