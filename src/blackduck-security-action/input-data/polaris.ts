@@ -54,6 +54,8 @@ export interface PolarisData extends Common {
   externalIssues?: ExternalIssues
   artifactToUpload?: string
   container?: Container
+  dummyParamOne?: string[]
+  dummyParamTwo?: boolean
 }
 
 export interface Container {

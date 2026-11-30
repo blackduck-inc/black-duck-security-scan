@@ -104,6 +104,10 @@ export const POLARIS_FIXPR_UPGRADE_GUIDANCE_KEY = 'polaris_fixpr_useUpgradeGuida
 export const POLARIS_FIXPR_FILTER_SEVERITIES_KEY = 'polaris_fixpr_filter_severities'
 export const POLARIS_FIXPR_FILTER_ISSUETYPES_KEY = 'polaris_fixpr_filter_issueTypes'
 
+// Polaris dummy parameters
+export const POLARIS_DUMMY_PARAM_ONE_KEY = 'polaris_dummy_param_one'
+export const POLARIS_DUMMY_PARAM_TWO_KEY = 'polaris_dummy_param_two'
+
 // Blackduck
 export const BLACKDUCKSCA_URL_KEY = 'blackducksca_url'
 export const BLACKDUCKSCA_TOKEN_KEY = 'blackducksca_token'

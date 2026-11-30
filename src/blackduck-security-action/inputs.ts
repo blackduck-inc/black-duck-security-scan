@@ -62,6 +62,10 @@ export const POLARIS_FIXPR_UPGRADE_GUIDANCE = getInput(constants.POLARIS_FIXPR_U
 export const POLARIS_FIXPR_FILTER_SEVERITIES = getInput(constants.POLARIS_FIXPR_FILTER_SEVERITIES_KEY)?.trim() || ''
 export const POLARIS_FIXPR_FILTER_ISSUETYPES = getInput(constants.POLARIS_FIXPR_FILTER_ISSUETYPES_KEY)?.trim() || ''
 
+// Polaris dummy parameters
+export const POLARIS_DUMMY_PARAM_ONE = getInput(constants.POLARIS_DUMMY_PARAM_ONE_KEY)?.trim() || ''
+export const POLARIS_DUMMY_PARAM_TWO = getInput(constants.POLARIS_DUMMY_PARAM_TWO_KEY)?.trim() || ''
+
 // Coverity related inputs
 export const COVERITY_URL = getInput(constants.COVERITY_URL_KEY)?.trim() || ''
 export const COVERITY_USER = getInput(constants.COVERITY_USER_KEY)?.trim() || ''

@@ -306,6 +306,12 @@ inputs:
   polaris_fixpr_filter_issueTypes:
     description: 'Comma-separated list of Polaris assessment types (SCA, SAST) to scope Fix PR creation to. Defaults to polaris_assessment_types in Bridge CLI.'
     required: false
+  polaris_dummy_param_one:
+    description: 'Comma-separated list of severities (CRITICAL, HIGH, MEDIUM, LOW, INFO). Only sent to Bridge CLI when set. Default: high,critical'
+    required: false
+  polaris_dummy_param_two:
+    description: 'Boolean flag (true or false). Only sent to Bridge CLI when set. Default: true'
+    required: false
   mark_build_status:
     description: 'Specify the build status if policy violating issues are found.'
     required: false

@@ -2438,6 +2438,69 @@ describe('Polaris External Issues', () => {
   })
 })
 
+describe('Polaris dummy params', () => {
+  beforeEach(() => {
+    Object.defineProperty(inputs, 'POLARIS_DUMMY_PARAM_ONE', {value: '', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_DUMMY_PARAM_TWO', {value: '', configurable: true})
+  })
+
+  test('should pass dummy params to bridge when set', () => {
+    Object.defineProperty(inputs, 'POLARIS_SERVER_URL', {value: 'server_url', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_ACCESS_TOKEN', {value: 'access_token', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_APPLICATION_NAME', {value: 'POLARIS_APPLICATION_NAME', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_PROJECT_NAME', {value: 'POLARIS_PROJECT_NAME', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_ASSESSMENT_TYPES', {value: 'SCA', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_DUMMY_PARAM_ONE', {value: 'high,critical', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_DUMMY_PARAM_TWO', {value: 'true', configurable: true})
+
+    const stp: BridgeToolsParameter = new BridgeToolsParameter(tempPath)
+    const resp = stp.getFormattedCommandForPolaris('blackduck-security-action')
+
+    const jsonString = fs.readFileSync(tempPath.concat(polaris_input_file), 'utf-8')
+    const jsonData = JSON.parse(jsonString)
+
+    expect(resp).not.toBeNull()
+    expect(jsonData.data.polaris.dummyParamOne).toEqual(['high', 'critical'])
+    expect(jsonData.data.polaris.dummyParamTwo).toBe(true)
+  })
+
+  test('should pass dummy param two as false when set to false', () => {
+    Object.defineProperty(inputs, 'POLARIS_SERVER_URL', {value: 'server_url', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_ACCESS_TOKEN', {value: 'access_token', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_APPLICATION_NAME', {value: 'POLARIS_APPLICATION_NAME', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_PROJECT_NAME', {value: 'POLARIS_PROJECT_NAME', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_ASSESSMENT_TYPES', {value: 'SCA', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_DUMMY_PARAM_TWO', {value: 'false', configurable: true})
+
+    const stp: BridgeToolsParameter = new BridgeToolsParameter(tempPath)
+    const resp = stp.getFormattedCommandForPolaris('blackduck-security-action')
+
+    const jsonString = fs.readFileSync(tempPath.concat(polaris_input_file), 'utf-8')
+    const jsonData = JSON.parse(jsonString)
+
+    expect(resp).not.toBeNull()
+    expect(jsonData.data.polaris.dummyParamTwo).toBe(false)
+  })
+
+  test('should omit dummy params from payload when not set', () => {
+    Object.defineProperty(inputs, 'POLARIS_SERVER_URL', {value: 'server_url', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_ACCESS_TOKEN', {value: 'access_token', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_APPLICATION_NAME', {value: 'POLARIS_APPLICATION_NAME', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_PROJECT_NAME', {value: 'POLARIS_PROJECT_NAME', configurable: true})
+    Object.defineProperty(inputs, 'POLARIS_ASSESSMENT_TYPES', {value: 'SCA', configurable: true})
+
+    const stp: BridgeToolsParameter = new BridgeToolsParameter(tempPath)
+    const resp = stp.getFormattedCommandForPolaris('blackduck-security-action')
+
+    const jsonString = fs.readFileSync(tempPath.concat(polaris_input_file), 'utf-8')
+    const jsonData = JSON.parse(jsonString)
+
+    expect(resp).not.toBeNull()
+    expect(jsonData.data.polaris.dummyParamOne).toBeUndefined()
+    expect(jsonData.data.polaris.dummyParamTwo).toBeUndefined()
+  })
+})
+
 describe('Black Duck External Issues', () => {
   beforeEach(() => {
     // Clean up all external issues related inputs

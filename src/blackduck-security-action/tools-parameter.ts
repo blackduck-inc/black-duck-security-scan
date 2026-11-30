@@ -119,6 +119,14 @@ export class BridgeToolsParameter {
       polData.data.polaris.waitForScan = parseToBoolean(inputs.POLARIS_WAITFORSCAN)
     }
 
+    if (inputs.POLARIS_DUMMY_PARAM_ONE) {
+      polData.data.polaris.dummyParamOne = parseCommaSeparatedList(inputs.POLARIS_DUMMY_PARAM_ONE)
+    }
+
+    if (isBoolean(inputs.POLARIS_DUMMY_PARAM_TWO)) {
+      polData.data.polaris.dummyParamTwo = parseToBoolean(inputs.POLARIS_DUMMY_PARAM_TWO)
+    }
+
     if (inputs.PROJECT_DIRECTORY || inputs.PROJECT_SOURCE_ARCHIVE || inputs.PROJECT_SOURCE_EXCLUDES || inputs.PROJECT_SOURCE_PRESERVESYMLINKS) {
       polData.data.project = {}
 
