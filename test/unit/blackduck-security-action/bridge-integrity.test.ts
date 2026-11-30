@@ -89,10 +89,10 @@ describe('CHECK 1: verifyBundleSignature', () => {
     await expect(verifyBundleSignature(zip, sig, '')).rejects.toThrow(constants.FEDRAMP_INTEGRITY_PUBLIC_KEY_MISSING_ERROR)
   })
 
-  it('fails closed with the default (not yet embedded) public key', async () => {
+  it('uses the temporary embedded public key by default, so a foreign signature is rejected (not "key missing")', async () => {
     const {zip, sig} = writeZipAndSignature('ORIGINAL ZIP BYTES')
-    expect(constants.BRIDGE_CLI_SIGNING_PUBLIC_KEY_PEM).toBe('')
-    await expect(verifyBundleSignature(zip, sig)).rejects.toThrow(constants.FEDRAMP_INTEGRITY_PUBLIC_KEY_MISSING_ERROR)
+    expect(constants.BRIDGE_CLI_SIGNING_PUBLIC_KEY_PEM).toContain('BEGIN PUBLIC KEY')
+    await expect(verifyBundleSignature(zip, sig)).rejects.toThrow(constants.FEDRAMP_INTEGRITY_SIGNATURE_INVALID_ERROR)
   })
 })
 

@@ -36,8 +36,8 @@ describe('FedRAMP fail-fast validation in run()', () => {
     Object.defineProperty(process, 'platform', {value: 'linux'})
     setInput('GITHUB_TOKEN', 'token')
     setInput('FEDRAMP_MODE', 'true')
-    setInput('POLARIS_SERVER_URL', 'https://polaris.example.com') // not a FedRAMP URL
-    setInput('BRIDGE_CLI_DOWNLOAD_URL', '')
+    setInput('POLARIS_SERVER_URL', 'https://polaris.example.com') // Polaris URL is not validated in FedRAMP mode
+    setInput('BRIDGE_CLI_DOWNLOAD_URL', 'http://evil.com/bridge.zip') // not an approved FedRAMP Bridge URL
     setInput('ENABLE_NETWORK_AIR_GAP', '')
     setInput('BRIDGECLI_INSTALL_DIRECTORY', '')
     prepareCommandSpy = jest.spyOn(Bridge.prototype, 'prepareCommand').mockResolvedValue('--stage polaris --input /tmp/input.json')
@@ -59,7 +59,7 @@ describe('FedRAMP fail-fast validation in run()', () => {
   })
 
   it('fails before prepareCommand() when validation fails', async () => {
-    await expect(run()).rejects.toThrow('polaris_server_url')
+    await expect(run()).rejects.toThrow('bridgecli_download_url')
     expect(prepareCommandSpy).not.toHaveBeenCalled()
   })
 
@@ -84,20 +84,18 @@ describe('FedRAMP fail-fast validation in run()', () => {
     expect(executeBridgeSpy).not.toHaveBeenCalled()
   })
 
-  it('reports all errors together', async () => {
-    setInput('BRIDGE_CLI_DOWNLOAD_URL', 'http://evil.com/bridge.zip')
-    await expect(run()).rejects.toThrow(`${constants.FEDRAMP_POLARIS_URL_INVALID_ERROR.split('{0}')[0]}`)
+  it('reports the Bridge URL error', async () => {
     await expect(run()).rejects.toThrow(constants.FEDRAMP_BRIDGE_URL_INVALID_ERROR.split('{0}')[0])
   })
 
   it('fails closed when the FIPS bundle version cannot be determined', async () => {
-    setInput('POLARIS_SERVER_URL', `https://tenant.${constants.FEDRAMP_ALLOWED_POLARIS_DOMAIN_PATTERNS[0]}`)
+    setInput('BRIDGE_CLI_DOWNLOAD_URL', '')
     // versions.txt mock only contains the standard bundle key, so the FIPS version is empty
     await expect(run()).rejects.toThrow(constants.FEDRAMP_BRIDGE_VERSION_NOT_FOUND_ERROR)
     expect(executeBridgeSpy).not.toHaveBeenCalled()
   })
 
-  describe('with a valid Polaris URL', () => {
+  describe('with a valid Bridge URL configuration', () => {
     // The Bridge folder's versions.txt lists the FIPS bundle, so the empty-version guard passes
     const withFipsVersionsFile = (): void => {
       ;(fs.readFileSync as jest.Mock).mockReturnValue('bridge-cli-fips-bundle: 3.9.0')
@@ -108,7 +106,7 @@ describe('FedRAMP fail-fast validation in run()', () => {
     })
 
     beforeEach(() => {
-      setInput('POLARIS_SERVER_URL', `https://tenant.${constants.FEDRAMP_ALLOWED_POLARIS_DOMAIN_PATTERNS[0]}`)
+      setInput('BRIDGE_CLI_DOWNLOAD_URL', '')
     })
 
     it('blocks execution when the air-gap Bridge CLI is not FIPS', async () => {

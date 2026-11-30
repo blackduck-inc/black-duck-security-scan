@@ -149,26 +149,29 @@ export const NETWORK_SSL_TRUST_ALL_KEY = 'network_ssl_trustAll'
 
 // FedRAMP
 export const FEDRAMP_MODE_KEY = 'fedramp_mode'
-// TODO: confirm the approved FedRAMP Polaris hostname allowlist (SIGINT-6611, open question 11.2)
-export const FEDRAMP_ALLOWED_POLARIS_DOMAIN_PATTERNS = ['polaris.blackduck-fedramp.com']
 export const FEDRAMP_MAC_INTEL_UNSUPPORTED_ERROR = 'FedRAMP mode is enabled: macOS Intel runners are not supported by the FIPS Bridge CLI. Use a macOS ARM, Linux or Windows runner.'
 export const FEDRAMP_ALLOWED_COMMAND_FLAGS = ['--stage', '--input', '--diagnostics']
 export const FEDRAMP_TOKEN_ARGUMENT_ERROR = 'FedRAMP mode is enabled: tokens must not be passed as Bridge CLI command-line arguments. Only --stage, --input and --diagnostics are allowed.'
 export const FEDRAMP_BRIDGE_FIPS_BUNDLE_NAME = BRIDGE_CLI_FIPS_BUNDLE_NAME
-// TODO: confirm the approved Bridge CLI FIPS bundle download host(s)
+// TEMPORARY: approved Bridge CLI download host(s) are a placeholder until the Bridge team confirms the real FIPS download host(s)
 export const FEDRAMP_ALLOWED_BRIDGE_DOMAINS = ['repo.blackduck.com']
-export const FEDRAMP_BRIDGE_URL_INVALID_ERROR = 'FedRAMP mode is enabled: bridgecli_download_url must be an https URL on an approved host ({0}) that points to the bridge-cli-fips-bundle (macOS Intel is not supported).'
+// The downloaded ZIP file name (last URL path segment) must contain "fips" (case-insensitive), e.g. bridge-cli-fips-bundle-win64.zip
+// TEMPORARY: file-name rule until the Bridge team provides the final FIPS bundle URL
+export const FEDRAMP_BRIDGE_ZIP_FIPS_FILE_NAME_REGEX = /^[^/\\]*fips[^/\\]*\.zip$/i
+export const FEDRAMP_BRIDGE_URL_INVALID_ERROR = 'FedRAMP mode is enabled: bridgecli_download_url must be an https URL on an approved host ({0}) and the .zip file name must contain "fips" (for example bridge-cli-fips-bundle-win64.zip).'
 export const FEDRAMP_BRIDGE_NOT_FIPS_ERROR = 'FedRAMP mode is enabled: the Bridge CLI found at the resolved location is not the FIPS-compliant bundle (versions.txt must contain the bridge-cli-fips-bundle entry). Provide the FIPS bundle for air-gap or bridgecli_install_directory usage. Bridge CLI will not be executed.'
 export const FEDRAMP_BRIDGE_VERSION_NOT_FOUND_ERROR = 'FedRAMP mode is enabled: the Bridge CLI FIPS bundle version could not be determined from versions.txt (expected key: bridge-cli-fips-bundle). Bridge CLI will not be executed.'
-export const FEDRAMP_POLARIS_URL_MISSING_ERROR = 'FedRAMP mode is enabled but polaris_server_url is not provided. Provide an approved FedRAMP Polaris URL.'
-export const FEDRAMP_POLARIS_URL_INVALID_ERROR = 'FedRAMP mode is enabled: polaris_server_url must be an https URL whose host is one of the approved FedRAMP Polaris domains: {0}'
 
 // FedRAMP Bridge CLI integrity checks (SI-7). The items below are ASSUMPTIONS from the plugin integrity spike
 // and must be confirmed with the Bridge team: signature file naming/format, public key, and manifest schema.
 export const BRIDGE_CLI_SIGNATURE_FILE_SUFFIX = '.sig' // <bundle>.zip.sig, base64-encoded DER ECDSA P-256 / SHA-256 signature
 export const BRIDGE_CLI_MANIFEST_FILE_NAME = 'manifest.json' // {"files":[{"path":"bridge-cli","sha256":"<hex>","executable":true}]}
-// TODO: embed the Black Duck Bridge CLI signing public key (PEM). While empty, FedRAMP integrity verification fails closed.
-export const BRIDGE_CLI_SIGNING_PUBLIC_KEY_PEM = ''
+// TEMPORARY signing public key (PEM, EC P-256) so integrity verification runs. Replace with the real Black Duck Bridge CLI signing public key
+// once the Bridge team provides it. Bundles signed by Black Duck will NOT verify against this placeholder.
+export const BRIDGE_CLI_SIGNING_PUBLIC_KEY_PEM = `-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+8Mfb9NjhCXOoAzMzggmFKO4bPM9
+Jd3HAj/lmKu+IZ1steOHygaMWOvX+gp1gNsgXPksHFL4ylE3O/wMEsy5Bg==
+-----END PUBLIC KEY-----`
 export const FEDRAMP_INTEGRITY_PUBLIC_KEY_MISSING_ERROR = 'FedRAMP integrity check failed: the Bridge CLI signing public key is not configured. Bridge CLI will not be executed.'
 export const FEDRAMP_INTEGRITY_SIGNATURE_DOWNLOAD_ERROR = 'FedRAMP integrity check failed: the Bridge CLI signature file could not be downloaded. Bridge CLI will not be executed.'
 export const FEDRAMP_INTEGRITY_SIGNATURE_INVALID_ERROR = 'FedRAMP integrity check failed: the Bridge CLI bundle signature is invalid. Bridge CLI will not be executed.'

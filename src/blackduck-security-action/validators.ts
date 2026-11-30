@@ -33,36 +33,25 @@ export function validateFedRAMPMode(): string[] {
   if (process.platform === constants.MAC_PLATFORM_NAME && os.arch() !== 'arm64') {
     errors.push(constants.FEDRAMP_MAC_INTEL_UNSUPPORTED_ERROR)
   }
-  const polarisUrl = inputs.POLARIS_SERVER_URL
-  if (!polarisUrl) {
-    errors.push(constants.FEDRAMP_POLARIS_URL_MISSING_ERROR)
-  } else if (!isFedRAMPUrlValid(polarisUrl, constants.FEDRAMP_ALLOWED_POLARIS_DOMAIN_PATTERNS, false)) {
-    errors.push(constants.FEDRAMP_POLARIS_URL_INVALID_ERROR.replace('{0}', constants.FEDRAMP_ALLOWED_POLARIS_DOMAIN_PATTERNS.join(', ')))
-  }
-  // Custom Bridge CLI download URL (optional): must be https, on an approved host, and point to the FIPS bundle
+  // Custom Bridge CLI download URL (optional): must be https, on an approved host, and the .zip file name must contain "fips"
   const bridgeUrl = inputs.BRIDGE_CLI_DOWNLOAD_URL
-  if (bridgeUrl && !isFedRAMPUrlValid(bridgeUrl, constants.FEDRAMP_ALLOWED_BRIDGE_DOMAINS, true)) {
+  if (bridgeUrl && !isFedRAMPBridgeUrlValid(bridgeUrl)) {
     errors.push(constants.FEDRAMP_BRIDGE_URL_INVALID_ERROR.replace('{0}', constants.FEDRAMP_ALLOWED_BRIDGE_DOMAINS.join(', ')))
   }
   return errors
 }
 
-// Hostname-only match (exact or subdomain), https required; never logs the URL
-function isFedRAMPUrlValid(url: string, allowedDomains: string[], requireFipsBundlePath: boolean): boolean {
+// Hostname-only match (exact or subdomain), https required, file name must match the FIPS regex; never logs the URL
+function isFedRAMPBridgeUrlValid(url: string): boolean {
   try {
     const parsed = new URL(url)
     const hostname = parsed.hostname.toLowerCase()
-    const hostAllowed = allowedDomains.some(domain => hostname === domain || hostname.endsWith(`.${domain}`))
+    const hostAllowed = constants.FEDRAMP_ALLOWED_BRIDGE_DOMAINS.some(domain => hostname === domain || hostname.endsWith(`.${domain}`))
     if (parsed.protocol !== 'https:' || !hostAllowed) {
       return false
     }
-    if (requireFipsBundlePath) {
-      const lastSegment = parsed.pathname.split('/').pop() || ''
-      const hasFipsSegment = parsed.pathname.split('/').some(segment => segment === constants.FEDRAMP_BRIDGE_FIPS_BUNDLE_NAME || segment.startsWith(`${constants.FEDRAMP_BRIDGE_FIPS_BUNDLE_NAME}-`))
-      // No macOS Intel build exists for the FIPS bundle
-      return hasFipsSegment && !lastSegment.includes('-macosx.')
-    }
-    return true
+    const fileName = decodeURIComponent(parsed.pathname.split('/').pop() || '')
+    return constants.FEDRAMP_BRIDGE_ZIP_FIPS_FILE_NAME_REGEX.test(fileName)
   } catch {
     return false
   }

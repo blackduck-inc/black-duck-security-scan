@@ -40,8 +40,7 @@ When FedRAMP mode is enabled, the action validates the inputs first, before gene
 
 | Input / condition | Requirement |
 |-------------------|-------------|
-| `polaris_server_url` | Required. Must be an `https` URL whose **hostname** is, or is a subdomain of, an approved FedRAMP Polaris domain. Only the hostname is checked, so lookalike hosts such as `polaris.blackduck-fedramp.com.evil.com` are rejected. |
-| `bridgecli_download_url` | Optional. If provided, it must use `https`, be on an approved host, and point to the FIPS bundle (`bridge-cli-fips-bundle`). |
+| `bridgecli_download_url` | Optional. If provided, it must use `https`, be on an approved host, and the `.zip` file name must contain `fips` (case-insensitive), for example `bridge-cli-fips-bundle-win64.zip`. The standard `bridge-cli-bundle-win64.zip` is rejected. |
 | Runner | macOS Intel runners are not supported. Use Linux, Windows or macOS ARM runners. |
 | Tokens | Tokens are never passed as Bridge CLI command-line arguments. Only `--stage`, `--input` and `--diagnostics` are allowed. |
 
