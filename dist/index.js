@@ -10,15 +10,20 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.POLARIS_PRCOMMENT_FILTER_ISSUETYPES_KEY = exports.POLARIS_PRCOMMENT_SEVERITIES_KEY = exports.POLARIS_PRCOMMENT_ENABLED_KEY = exports.POLARIS_SERVER_URL_KEY = exports.POLARIS_ASSESSMENT_TYPES_KEY = exports.POLARIS_PROJECT_NAME_KEY = exports.POLARIS_APPLICATION_NAME_KEY = exports.POLARIS_ACCESS_TOKEN_KEY = exports.COVERITY_VERSION_KEY = exports.COVERITY_LOCAL_KEY = exports.COVERITY_PRCOMMENT_IMPACTS_KEY = exports.COVERITY_PRCOMMENT_ENABLED_KEY = exports.COVERITY_AUTOMATION_PRCOMMENT_KEY = exports.COVERITY_ARGS_KEY = exports.COVERITY_CONFIG_PATH_KEY = exports.COVERITY_CLEAN_COMMAND_KEY = exports.COVERITY_BUILD_COMMAND_KEY = exports.COVERITY_WAITFORSCAN_KEY = exports.COVERITY_POLICY_VIEW_KEY = exports.COVERITY_INSTALL_DIRECTORY_KEY = exports.COVERITY_STREAM_NAME_KEY = exports.COVERITY_PROJECT_NAME_KEY = exports.COVERITY_PASSWORD_KEY = exports.COVERITY_PASSPHRASE_KEY = exports.COVERITY_USER_KEY = exports.COVERITY_URL_KEY = exports.DETECT_EXECUTION_PATH_KEY = exports.COVERITY_EXECUTION_PATH_KEY = exports.SRM_WAITFORSCAN_KEY = exports.SRM_BRANCH_PARENT_KEY = exports.SRM_BRANCH_NAME_KEY = exports.SRM_PROJECT_ID_KEY = exports.SRM_PROJECT_NAME_KEY = exports.SRM_ASSESSMENT_TYPES_KEY = exports.SRM_API_KEY = exports.SRM_URL_KEY = exports.SRM_KEY = exports.BLACKDUCKSCA_KEY = exports.POLARIS_KEY = exports.COVERITY_KEY = exports.MIN_SUPPORTED_BRIDGE_CLI_LINUX_ARM_VERSION = exports.MIN_SUPPORTED_BRIDGE_CLI_MAC_ARM_VERSION = exports.BRIDGE_CLI_DOWNLOAD_VERSION_KEY = exports.BRIDGE_CLI_DOWNLOAD_URL_KEY = exports.BRIDGE_CLI_INSTALL_DIRECTORY_KEY = exports.APPLICATION_NAME = exports.BRIDGE_CLI_ARTIFACTORY_URL = exports.BRIDGE_CLI_DEFAULT_PATH_LINUX = exports.BRIDGE_CLI_DEFAULT_PATH_WINDOWS = exports.BRIDGE_CLI_DEFAULT_PATH_MAC = void 0;
-exports.DETECT_ARGS_KEY = exports.DETECT_CONFIG_PATH_KEY = exports.DETECT_SEARCH_DEPTH_KEY = exports.BLACKDUCKSCA_WAITFORSCAN_KEY = exports.BLACKDUCKSCA_UPLOAD_SARIF_REPORT_KEY = exports.BLACKDUCKSCA_REPORTS_SARIF_GROUP_SCA_ISSUES_KEY = exports.BLACKDUCKSCA_REPORTS_SARIF_SEVERITIES_KEY = exports.BLACKDUCKSCA_REPORTS_SARIF_FILE_PATH_KEY = exports.BLACKDUCKSCA_REPORTS_SARIF_CREATE_KEY = exports.BLACKDUCKSCA_PRCOMMENT_ENABLED_KEY = exports.BLACKDUCKSCA_FIXPR_UPGRADE_GUIDANCE_KEY = exports.BLACKDUCKSCA_FIXPR_FILTER_SEVERITIES_KEY = exports.BLACKDUCKSCA_FIXPR_CREATE_SINGLE_PR_KEY = exports.BLACKDUCKSCA_FIXPR_MAX_COUNT_KEY = exports.BLACKDUCKSCA_FIXPR_ENABLED_KEY = exports.BLACKDUCKSCA_SCAN_FAILURE_SEVERITIES_KEY = exports.BLACKDUCKSCA_SCAN_FULL_KEY = exports.DETECT_INSTALL_DIRECTORY_KEY = exports.BLACKDUCKSCA_TOKEN_KEY = exports.BLACKDUCKSCA_URL_KEY = exports.POLARIS_FIXPR_FILTER_ISSUETYPES_KEY = exports.POLARIS_FIXPR_FILTER_SEVERITIES_KEY = exports.POLARIS_FIXPR_UPGRADE_GUIDANCE_KEY = exports.POLARIS_FIXPR_MAXCOUNT_KEY = exports.POLARIS_FIXPR_ENABLED_KEY = exports.POLARIS_EXTERNALISSUES_MAXCOUNT_KEY = exports.POLARIS_EXTERNALISSUES_GROUPSCAISSUES_KEY = exports.POLARIS_EXTERNALISSUES_TYPES_KEY = exports.POLARIS_EXTERNALISSUES_SEVERITIES_KEY = exports.POLARIS_EXTERNALISSUES_CREATE_KEY = exports.PROJECT_DIRECTORY_KEY = exports.PROJECT_SOURCE_EXCLUDES_KEY = exports.PROJECT_SOURCE_PRESERVESYMLINKS_KEY = exports.PROJECT_SOURCE_ARCHIVE_KEY = exports.POLARIS_CONTAINER_NAME_KEY = exports.POLARIS_ARTIFACT_TO_UPLOAD_KEY = exports.POLARIS_TEST_SCA_LOCATION_KEY = exports.POLARIS_TEST_SAST_LOCATION_KEY = exports.POLARIS_ASSESSMENT_MODE_KEY = exports.POLARIS_WAITFORSCAN_KEY = exports.POLARIS_UPLOAD_SARIF_REPORT_KEY = exports.POLARIS_REPORTS_SARIF_ISSUE_TYPES_KEY = exports.POLARIS_REPORTS_SARIF_GROUP_SCA_ISSUES_KEY = exports.POLARIS_REPORTS_SARIF_SEVERITIES_KEY = exports.POLARIS_REPORTS_SARIF_FILE_PATH_KEY = exports.POLARIS_REPORTS_SARIF_CREATE_KEY = exports.POLARIS_TEST_SAST_TYPE_KEY = exports.POLARIS_TEST_SCA_TYPE_KEY = exports.POLARIS_BRANCH_PARENT_NAME_KEY = exports.POLARIS_BRANCH_NAME_KEY = void 0;
-exports.BRIDGE_EXECUTABLE_NOT_FOUND_ERROR = exports.BRIDGE_CLI_URL_EMPTY_ERROR = exports.PROVIDED_BRIDGE_CLI_URL_EMPTY_ERROR = exports.BRIDGE_CLI_URL_NOT_VALID_ERROR = exports.BRIDGE_CLI_URL_NOT_VALID_OS_ERROR = exports.BRIDGE_VERSION_NOT_FOUND_ERROR = exports.MISSING_GITHUB_TOKEN_FOR_FIX_PR_AND_PR_COMMENT_ERROR = exports.GITHUB_TOKEN_VALIDATION_SARIF_UPLOAD_ERROR = exports.POLARIS_FIXPR_LOG_INFO_FOR_PR_SCANS = exports.BLACKDUCK_FIXPR_LOG_INFO_FOR_PR_SCANS = exports.BLACKDUCK_PR_COMMENT_LOG_INFO_FOR_NON_PR_SCANS = exports.COVERITY_PR_COMMENT_LOG_INFO_FOR_NON_PR_SCANS = exports.POLARIS_PR_COMMENT_LOG_INFO_FOR_NON_PR_SCANS = exports.SARIF_REPORT_LOG_INFO_FOR_PR_SCANS = exports.GITHUB_ENVIRONMENT_VARIABLES = exports.HTTP_STATUS_FORBIDDEN = exports.HTTP_STATUS_ACCEPTED = exports.HTTP_STATUS_OK = exports.SECONDARY_RATE_LIMIT = exports.X_RATE_LIMIT_REMAINING = exports.X_RATE_LIMIT_RESET = exports.SARIF_DEFAULT_FILE_NAME = exports.POLARIS_SARIF_ARTIFACT_NAME = exports.INTEGRATIONS_POLARIS_SARIF_GENERATOR_DIRECTORY = exports.POLARIS_SARIF_GENERATOR_DIRECTORY = exports.BLACKDUCK_SARIF_ARTIFACT_NAME = exports.INTEGRATIONS_BLACKDUCK_SARIF_GENERATOR_DIRECTORY = exports.BLACKDUCK_SARIF_GENERATOR_DIRECTORY = exports.INTEGRATIONS_LOCAL_DIRECTORY = exports.BRIDGE_LOCAL_DIRECTORY = exports.GITHUB_CLOUD_API_DOMAIN_REGEX = exports.GITHUB_DATA_RESIDENCY_SERVER_URL_PATTERN = exports.GITHUB_CLOUD_URL = exports.NON_RETRY_HTTP_CODES = exports.RETRY_COUNT = exports.RETRY_DELAY_IN_MILLISECONDS = exports.EXIT_CODE_MAP = exports.NETWORK_SSL_TRUST_ALL_KEY = exports.NETWORK_SSL_CERT_FILE_KEY = exports.DIAGNOSTICS_RETENTION_DAYS_KEY = exports.NETWORK_AIRGAP_KEY = exports.INCLUDE_DIAGNOSTICS_KEY = exports.GITHUB_TOKEN_KEY = exports.GITHUB_HOST_URL_KEY = exports.BLACKDUCKSCA_EXTERNALISSUES_MAXCOUNT_KEY = exports.BLACKDUCKSCA_EXTERNALISSUES_GROUPSCAISSUES_KEY = exports.BLACKDUCKSCA_EXTERNALISSUES_SEVERITIES_KEY = exports.BLACKDUCKSCA_EXTERNALISSUES_CREATE_KEY = exports.BLACKDUCKSCA_POLICY_BADGES_MAX_COUNT_KEY = exports.BLACKDUCKSCA_POLICY_BADGES_CREATE_KEY = void 0;
-exports.NETWORK_SSL_VALIDATION_ERROR_MESSAGE = exports.COVERITY_PRCOMMENT_NEW_FORMAT_VERSION = exports.SOURCE_UPLOAD_UNSUPPORTED_BRIDGE_VERSION = exports.VERSION = exports.INTEGRATIONS_GITHUB_EE = exports.INTEGRATIONS_GITHUB_CLOUD = exports.INTEGRATIONS_BLACKDUCK_SCA_DEFAULT_SARIF_FILE_PATH = exports.INTEGRATIONS_POLARIS_DEFAULT_SARIF_FILE_PATH = exports.BRIDGE_BREAK_EXIT_CODE = exports.TASK_RETURN_STATUS = exports.MARK_BUILD_STATUS_DEFAULT = exports.BUILD_STATUS = exports.MARK_BUILD_STATUS_KEY = exports.RETURN_STATUS_KEY = exports.POLARIS_POLICY_BADGES_MAX_COUNT_KEY = exports.POLARIS_POLICY_BADGES_CREATE_KEY = exports.WINDOWS_PLATFORM_NAME = exports.LINUX_PLATFORM_NAME = exports.MAC_PLATFORM_NAME = exports.SARIF_FILE_NO_FOUND_FOR_UPLOAD_ERROR = exports.SARIF_GAS_UPLOAD_FAILED_ERROR = exports.SARIF_GAS_API_RATE_LIMIT_FOR_ERROR = exports.PROVIDED_BLACKDUCKSCA_FAILURE_SEVERITIES_ERROR = exports.MISSING_BOOLEAN_VALUE_ERROR = exports.INVALID_VALUE_ERROR = exports.BRIDGE_DOWNLOAD_RETRY_ERROR = exports.BRIDGE_EXTRACT_directory_NOT_FOUND_ERROR = exports.BRIDGE_ZIP_NOT_FOUND_FOR_EXTRACT_ERROR = exports.SCAN_TYPE_REQUIRED_ERROR = exports.BRIDGE_DEFAULT_DIRECTORY_NOT_FOUND_ERROR = exports.BRIDGE_INSTALL_DIRECTORY_NOT_FOUND_ERROR = void 0;
+exports.POLARIS_PRCOMMENT_ENABLED_KEY = exports.POLARIS_SERVER_URL_KEY = exports.POLARIS_ASSESSMENT_TYPES_KEY = exports.POLARIS_PROJECT_NAME_KEY = exports.POLARIS_APPLICATION_NAME_KEY = exports.POLARIS_ACCESS_TOKEN_KEY = exports.COVERITY_VERSION_KEY = exports.COVERITY_LOCAL_KEY = exports.COVERITY_PRCOMMENT_IMPACTS_KEY = exports.COVERITY_PRCOMMENT_ENABLED_KEY = exports.COVERITY_AUTOMATION_PRCOMMENT_KEY = exports.COVERITY_ARGS_KEY = exports.COVERITY_CONFIG_PATH_KEY = exports.COVERITY_CLEAN_COMMAND_KEY = exports.COVERITY_BUILD_COMMAND_KEY = exports.COVERITY_WAITFORSCAN_KEY = exports.COVERITY_POLICY_VIEW_KEY = exports.COVERITY_INSTALL_DIRECTORY_KEY = exports.COVERITY_STREAM_NAME_KEY = exports.COVERITY_PROJECT_NAME_KEY = exports.COVERITY_PASSWORD_KEY = exports.COVERITY_PASSPHRASE_KEY = exports.COVERITY_USER_KEY = exports.COVERITY_URL_KEY = exports.DETECT_EXECUTION_PATH_KEY = exports.COVERITY_EXECUTION_PATH_KEY = exports.SRM_WAITFORSCAN_KEY = exports.SRM_BRANCH_PARENT_KEY = exports.SRM_BRANCH_NAME_KEY = exports.SRM_PROJECT_ID_KEY = exports.SRM_PROJECT_NAME_KEY = exports.SRM_ASSESSMENT_TYPES_KEY = exports.SRM_API_KEY = exports.SRM_URL_KEY = exports.SRM_KEY = exports.BLACKDUCKSCA_KEY = exports.POLARIS_KEY = exports.COVERITY_KEY = exports.MIN_SUPPORTED_BRIDGE_CLI_LINUX_ARM_VERSION = exports.MIN_SUPPORTED_BRIDGE_CLI_MAC_ARM_VERSION = exports.BRIDGE_CLI_DOWNLOAD_VERSION_KEY = exports.BRIDGE_CLI_DOWNLOAD_URL_KEY = exports.BRIDGE_CLI_INSTALL_DIRECTORY_KEY = exports.APPLICATION_NAME = exports.BRIDGE_CLI_ARTIFACTORY_BASE_URL = exports.BRIDGE_CLI_DEFAULT_PATH_LINUX = exports.BRIDGE_CLI_DEFAULT_PATH_WINDOWS = exports.BRIDGE_CLI_DEFAULT_PATH_MAC = exports.BRIDGE_CLI_FIPS_BUNDLE_NAME = exports.BRIDGE_CLI_BUNDLE_NAME = void 0;
+exports.DETECT_SEARCH_DEPTH_KEY = exports.BLACKDUCKSCA_WAITFORSCAN_KEY = exports.BLACKDUCKSCA_UPLOAD_SARIF_REPORT_KEY = exports.BLACKDUCKSCA_REPORTS_SARIF_GROUP_SCA_ISSUES_KEY = exports.BLACKDUCKSCA_REPORTS_SARIF_SEVERITIES_KEY = exports.BLACKDUCKSCA_REPORTS_SARIF_FILE_PATH_KEY = exports.BLACKDUCKSCA_REPORTS_SARIF_CREATE_KEY = exports.BLACKDUCKSCA_PRCOMMENT_ENABLED_KEY = exports.BLACKDUCKSCA_FIXPR_UPGRADE_GUIDANCE_KEY = exports.BLACKDUCKSCA_FIXPR_FILTER_SEVERITIES_KEY = exports.BLACKDUCKSCA_FIXPR_CREATE_SINGLE_PR_KEY = exports.BLACKDUCKSCA_FIXPR_MAX_COUNT_KEY = exports.BLACKDUCKSCA_FIXPR_ENABLED_KEY = exports.BLACKDUCKSCA_SCAN_FAILURE_SEVERITIES_KEY = exports.BLACKDUCKSCA_SCAN_FULL_KEY = exports.DETECT_INSTALL_DIRECTORY_KEY = exports.BLACKDUCKSCA_TOKEN_KEY = exports.BLACKDUCKSCA_URL_KEY = exports.POLARIS_FIXPR_FILTER_ISSUETYPES_KEY = exports.POLARIS_FIXPR_FILTER_SEVERITIES_KEY = exports.POLARIS_FIXPR_UPGRADE_GUIDANCE_KEY = exports.POLARIS_FIXPR_MAXCOUNT_KEY = exports.POLARIS_FIXPR_ENABLED_KEY = exports.POLARIS_EXTERNALISSUES_MAXCOUNT_KEY = exports.POLARIS_EXTERNALISSUES_GROUPSCAISSUES_KEY = exports.POLARIS_EXTERNALISSUES_TYPES_KEY = exports.POLARIS_EXTERNALISSUES_SEVERITIES_KEY = exports.POLARIS_EXTERNALISSUES_CREATE_KEY = exports.PROJECT_DIRECTORY_KEY = exports.PROJECT_SOURCE_EXCLUDES_KEY = exports.PROJECT_SOURCE_PRESERVESYMLINKS_KEY = exports.PROJECT_SOURCE_ARCHIVE_KEY = exports.POLARIS_CONTAINER_NAME_KEY = exports.POLARIS_ARTIFACT_TO_UPLOAD_KEY = exports.POLARIS_TEST_SCA_LOCATION_KEY = exports.POLARIS_TEST_SAST_LOCATION_KEY = exports.POLARIS_ASSESSMENT_MODE_KEY = exports.POLARIS_WAITFORSCAN_KEY = exports.POLARIS_UPLOAD_SARIF_REPORT_KEY = exports.POLARIS_REPORTS_SARIF_ISSUE_TYPES_KEY = exports.POLARIS_REPORTS_SARIF_GROUP_SCA_ISSUES_KEY = exports.POLARIS_REPORTS_SARIF_SEVERITIES_KEY = exports.POLARIS_REPORTS_SARIF_FILE_PATH_KEY = exports.POLARIS_REPORTS_SARIF_CREATE_KEY = exports.POLARIS_TEST_SAST_TYPE_KEY = exports.POLARIS_TEST_SCA_TYPE_KEY = exports.POLARIS_BRANCH_PARENT_NAME_KEY = exports.POLARIS_BRANCH_NAME_KEY = exports.POLARIS_PRCOMMENT_FILTER_ISSUETYPES_KEY = exports.POLARIS_PRCOMMENT_SEVERITIES_KEY = void 0;
+exports.SARIF_DEFAULT_FILE_NAME = exports.POLARIS_SARIF_ARTIFACT_NAME = exports.INTEGRATIONS_POLARIS_SARIF_GENERATOR_DIRECTORY = exports.POLARIS_SARIF_GENERATOR_DIRECTORY = exports.BLACKDUCK_SARIF_ARTIFACT_NAME = exports.INTEGRATIONS_BLACKDUCK_SARIF_GENERATOR_DIRECTORY = exports.BLACKDUCK_SARIF_GENERATOR_DIRECTORY = exports.INTEGRATIONS_LOCAL_DIRECTORY = exports.BRIDGE_LOCAL_DIRECTORY = exports.GITHUB_CLOUD_API_DOMAIN_REGEX = exports.GITHUB_DATA_RESIDENCY_SERVER_URL_PATTERN = exports.GITHUB_CLOUD_URL = exports.NON_RETRY_HTTP_CODES = exports.RETRY_COUNT = exports.RETRY_DELAY_IN_MILLISECONDS = exports.EXIT_CODE_MAP = exports.FEDRAMP_INTEGRITY_BINARY_MISMATCH_ERROR = exports.FEDRAMP_INTEGRITY_FILE_MISMATCH_ERROR = exports.FEDRAMP_INTEGRITY_MANIFEST_INVALID_ERROR = exports.FEDRAMP_INTEGRITY_SIGNATURE_INVALID_ERROR = exports.FEDRAMP_INTEGRITY_SIGNATURE_DOWNLOAD_ERROR = exports.FEDRAMP_INTEGRITY_PUBLIC_KEY_MISSING_ERROR = exports.BRIDGE_CLI_SIGNING_PUBLIC_KEY_PEM = exports.BRIDGE_CLI_MANIFEST_FILE_NAME = exports.BRIDGE_CLI_SIGNATURE_FILE_SUFFIX = exports.FEDRAMP_BRIDGE_VERSION_NOT_FOUND_ERROR = exports.FEDRAMP_BRIDGE_NOT_FIPS_ERROR = exports.FEDRAMP_BRIDGE_URL_INVALID_ERROR = exports.FEDRAMP_BRIDGE_ZIP_FIPS_FILE_NAME_REGEX = exports.FEDRAMP_ALLOWED_BRIDGE_DOMAINS = exports.FEDRAMP_BRIDGE_FIPS_BUNDLE_NAME = exports.FEDRAMP_TOKEN_ARGUMENT_ERROR = exports.FEDRAMP_ALLOWED_COMMAND_FLAGS = exports.FEDRAMP_MAC_INTEL_UNSUPPORTED_ERROR = exports.FEDRAMP_MODE_KEY = exports.NETWORK_SSL_TRUST_ALL_KEY = exports.NETWORK_SSL_CERT_FILE_KEY = exports.DIAGNOSTICS_RETENTION_DAYS_KEY = exports.NETWORK_AIRGAP_KEY = exports.INCLUDE_DIAGNOSTICS_KEY = exports.GITHUB_TOKEN_KEY = exports.GITHUB_HOST_URL_KEY = exports.BLACKDUCKSCA_EXTERNALISSUES_MAXCOUNT_KEY = exports.BLACKDUCKSCA_EXTERNALISSUES_GROUPSCAISSUES_KEY = exports.BLACKDUCKSCA_EXTERNALISSUES_SEVERITIES_KEY = exports.BLACKDUCKSCA_EXTERNALISSUES_CREATE_KEY = exports.BLACKDUCKSCA_POLICY_BADGES_MAX_COUNT_KEY = exports.BLACKDUCKSCA_POLICY_BADGES_CREATE_KEY = exports.DETECT_ARGS_KEY = exports.DETECT_CONFIG_PATH_KEY = void 0;
+exports.SOURCE_UPLOAD_UNSUPPORTED_BRIDGE_VERSION = exports.VERSION = exports.INTEGRATIONS_GITHUB_EE = exports.INTEGRATIONS_GITHUB_CLOUD = exports.INTEGRATIONS_BLACKDUCK_SCA_DEFAULT_SARIF_FILE_PATH = exports.INTEGRATIONS_POLARIS_DEFAULT_SARIF_FILE_PATH = exports.BRIDGE_BREAK_EXIT_CODE = exports.TASK_RETURN_STATUS = exports.MARK_BUILD_STATUS_DEFAULT = exports.BUILD_STATUS = exports.MARK_BUILD_STATUS_KEY = exports.RETURN_STATUS_KEY = exports.POLARIS_POLICY_BADGES_MAX_COUNT_KEY = exports.POLARIS_POLICY_BADGES_CREATE_KEY = exports.WINDOWS_PLATFORM_NAME = exports.LINUX_PLATFORM_NAME = exports.MAC_PLATFORM_NAME = exports.SARIF_FILE_NO_FOUND_FOR_UPLOAD_ERROR = exports.SARIF_GAS_UPLOAD_FAILED_ERROR = exports.SARIF_GAS_API_RATE_LIMIT_FOR_ERROR = exports.PROVIDED_BLACKDUCKSCA_FAILURE_SEVERITIES_ERROR = exports.MISSING_BOOLEAN_VALUE_ERROR = exports.INVALID_VALUE_ERROR = exports.BRIDGE_DOWNLOAD_RETRY_ERROR = exports.BRIDGE_EXTRACT_directory_NOT_FOUND_ERROR = exports.BRIDGE_ZIP_NOT_FOUND_FOR_EXTRACT_ERROR = exports.SCAN_TYPE_REQUIRED_ERROR = exports.BRIDGE_DEFAULT_DIRECTORY_NOT_FOUND_ERROR = exports.BRIDGE_INSTALL_DIRECTORY_NOT_FOUND_ERROR = exports.BRIDGE_EXECUTABLE_NOT_FOUND_ERROR = exports.BRIDGE_CLI_URL_EMPTY_ERROR = exports.PROVIDED_BRIDGE_CLI_URL_EMPTY_ERROR = exports.BRIDGE_CLI_URL_NOT_VALID_ERROR = exports.BRIDGE_CLI_URL_NOT_VALID_OS_ERROR = exports.BRIDGE_VERSION_NOT_FOUND_ERROR = exports.MISSING_GITHUB_TOKEN_FOR_FIX_PR_AND_PR_COMMENT_ERROR = exports.GITHUB_TOKEN_VALIDATION_SARIF_UPLOAD_ERROR = exports.POLARIS_FIXPR_LOG_INFO_FOR_PR_SCANS = exports.BLACKDUCK_FIXPR_LOG_INFO_FOR_PR_SCANS = exports.BLACKDUCK_PR_COMMENT_LOG_INFO_FOR_NON_PR_SCANS = exports.COVERITY_PR_COMMENT_LOG_INFO_FOR_NON_PR_SCANS = exports.POLARIS_PR_COMMENT_LOG_INFO_FOR_NON_PR_SCANS = exports.SARIF_REPORT_LOG_INFO_FOR_PR_SCANS = exports.GITHUB_ENVIRONMENT_VARIABLES = exports.HTTP_STATUS_FORBIDDEN = exports.HTTP_STATUS_ACCEPTED = exports.HTTP_STATUS_OK = exports.SECONDARY_RATE_LIMIT = exports.X_RATE_LIMIT_REMAINING = exports.X_RATE_LIMIT_RESET = void 0;
+exports.NETWORK_SSL_VALIDATION_ERROR_MESSAGE = exports.COVERITY_PRCOMMENT_NEW_FORMAT_VERSION = void 0;
 const path_1 = __importDefault(__nccwpck_require__(16928));
-exports.BRIDGE_CLI_DEFAULT_PATH_MAC = '/bridge-cli-bundle'; //Path will be in home
-exports.BRIDGE_CLI_DEFAULT_PATH_WINDOWS = '\\bridge-cli-bundle';
-exports.BRIDGE_CLI_DEFAULT_PATH_LINUX = '/bridge-cli-bundle';
-exports.BRIDGE_CLI_ARTIFACTORY_URL = 'https://repo.blackduck.com/bds-integrations-release/com/blackduck/integration/bridge/binaries/bridge-cli-bundle/';
+exports.BRIDGE_CLI_BUNDLE_NAME = 'bridge-cli-bundle';
+exports.BRIDGE_CLI_FIPS_BUNDLE_NAME = 'bridge-cli-fips-bundle';
+// Default install locations are built from the bundle name; Bridge.getBundleName() selects the standard or FIPS bundle
+exports.BRIDGE_CLI_DEFAULT_PATH_MAC = `/${exports.BRIDGE_CLI_BUNDLE_NAME}`; //Path will be in home
+exports.BRIDGE_CLI_DEFAULT_PATH_WINDOWS = `\\${exports.BRIDGE_CLI_BUNDLE_NAME}`;
+exports.BRIDGE_CLI_DEFAULT_PATH_LINUX = `/${exports.BRIDGE_CLI_BUNDLE_NAME}`;
+// Base URL without the bundle segment; Bridge.getArtifactoryBaseUrl() appends the bundle name
+exports.BRIDGE_CLI_ARTIFACTORY_BASE_URL = 'https://repo.blackduck.com/bds-integrations-release/com/blackduck/integration/bridge/binaries/';
 exports.APPLICATION_NAME = 'blackduck-security-action';
 exports.BRIDGE_CLI_INSTALL_DIRECTORY_KEY = 'bridgecli_install_directory';
 exports.BRIDGE_CLI_DOWNLOAD_URL_KEY = 'bridgecli_download_url';
@@ -145,6 +150,36 @@ exports.NETWORK_AIRGAP_KEY = 'network_airgap';
 exports.DIAGNOSTICS_RETENTION_DAYS_KEY = 'diagnostics_retention_days';
 exports.NETWORK_SSL_CERT_FILE_KEY = 'network_ssl_cert_file';
 exports.NETWORK_SSL_TRUST_ALL_KEY = 'network_ssl_trustAll';
+// FedRAMP
+exports.FEDRAMP_MODE_KEY = 'fedramp_mode';
+exports.FEDRAMP_MAC_INTEL_UNSUPPORTED_ERROR = 'FedRAMP mode is enabled: macOS Intel runners are not supported by the FIPS Bridge CLI. Use a macOS ARM, Linux or Windows runner.';
+exports.FEDRAMP_ALLOWED_COMMAND_FLAGS = ['--stage', '--input', '--diagnostics'];
+exports.FEDRAMP_TOKEN_ARGUMENT_ERROR = 'FedRAMP mode is enabled: tokens must not be passed as Bridge CLI command-line arguments. Only --stage, --input and --diagnostics are allowed.';
+exports.FEDRAMP_BRIDGE_FIPS_BUNDLE_NAME = exports.BRIDGE_CLI_FIPS_BUNDLE_NAME;
+// TEMPORARY: approved Bridge CLI download host(s) are a placeholder until the Bridge team confirms the real FIPS download host(s)
+exports.FEDRAMP_ALLOWED_BRIDGE_DOMAINS = ['repo.blackduck.com'];
+// The downloaded ZIP file name (last URL path segment) must contain "fips" (case-insensitive), e.g. bridge-cli-fips-bundle-win64.zip
+// TEMPORARY: file-name rule until the Bridge team provides the final FIPS bundle URL
+exports.FEDRAMP_BRIDGE_ZIP_FIPS_FILE_NAME_REGEX = /^[^/\\]*fips[^/\\]*\.zip$/i;
+exports.FEDRAMP_BRIDGE_URL_INVALID_ERROR = 'FedRAMP mode is enabled: bridgecli_download_url must be an https URL on an approved host ({0}) and the .zip file name must contain "fips" (for example bridge-cli-fips-bundle-win64.zip).';
+exports.FEDRAMP_BRIDGE_NOT_FIPS_ERROR = 'FedRAMP mode is enabled: the Bridge CLI found at the resolved location is not the FIPS-compliant bundle (versions.txt must contain the bridge-cli-fips-bundle entry). Provide the FIPS bundle for air-gap or bridgecli_install_directory usage. Bridge CLI will not be executed.';
+exports.FEDRAMP_BRIDGE_VERSION_NOT_FOUND_ERROR = 'FedRAMP mode is enabled: the Bridge CLI FIPS bundle version could not be determined from versions.txt (expected key: bridge-cli-fips-bundle). Bridge CLI will not be executed.';
+// FedRAMP Bridge CLI integrity checks (SI-7). The items below are ASSUMPTIONS from the plugin integrity spike
+// and must be confirmed with the Bridge team: signature file naming/format, public key, and manifest schema.
+exports.BRIDGE_CLI_SIGNATURE_FILE_SUFFIX = '.sig'; // <bundle>.zip.sig, base64-encoded DER ECDSA P-256 / SHA-256 signature
+exports.BRIDGE_CLI_MANIFEST_FILE_NAME = 'manifest.json'; // {"files":[{"path":"bridge-cli","sha256":"<hex>","executable":true}]}
+// TEMPORARY signing public key (PEM, EC P-256) so integrity verification runs. Replace with the real Black Duck Bridge CLI signing public key
+// once the Bridge team provides it. Bundles signed by Black Duck will NOT verify against this placeholder.
+exports.BRIDGE_CLI_SIGNING_PUBLIC_KEY_PEM = `-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+8Mfb9NjhCXOoAzMzggmFKO4bPM9
+Jd3HAj/lmKu+IZ1steOHygaMWOvX+gp1gNsgXPksHFL4ylE3O/wMEsy5Bg==
+-----END PUBLIC KEY-----`;
+exports.FEDRAMP_INTEGRITY_PUBLIC_KEY_MISSING_ERROR = 'FedRAMP integrity check failed: the Bridge CLI signing public key is not configured. Bridge CLI will not be executed.';
+exports.FEDRAMP_INTEGRITY_SIGNATURE_DOWNLOAD_ERROR = 'FedRAMP integrity check failed: the Bridge CLI signature file could not be downloaded. Bridge CLI will not be executed.';
+exports.FEDRAMP_INTEGRITY_SIGNATURE_INVALID_ERROR = 'FedRAMP integrity check failed: the Bridge CLI bundle signature is invalid. Bridge CLI will not be executed.';
+exports.FEDRAMP_INTEGRITY_MANIFEST_INVALID_ERROR = 'FedRAMP integrity check failed: the Bridge CLI manifest.json is missing or invalid. Bridge CLI will not be executed.';
+exports.FEDRAMP_INTEGRITY_FILE_MISMATCH_ERROR = 'FedRAMP integrity check failed: Bridge CLI files do not match the manifest ({0}). Bridge CLI will not be executed.';
+exports.FEDRAMP_INTEGRITY_BINARY_MISMATCH_ERROR = 'FedRAMP integrity check failed: the Bridge CLI binary does not match the manifest. Bridge CLI will not be executed.';
 // Bridge Exit Codes
 exports.EXIT_CODE_MAP = new Map([
     ['0', 'Bridge execution successfully completed'],
@@ -437,6 +472,7 @@ const download_utility_1 = __nccwpck_require__(3894);
 const fs_1 = __importStar(__nccwpck_require__(79896));
 const validators_1 = __nccwpck_require__(50364);
 const tools_parameter_1 = __nccwpck_require__(77414);
+const bridge_integrity_1 = __nccwpck_require__(19644);
 const constants = __importStar(__nccwpck_require__(95698));
 const dom_parser_1 = __importDefault(__nccwpck_require__(87736));
 const os_1 = __importDefault(__nccwpck_require__(70857));
@@ -451,22 +487,33 @@ class Bridge {
         this.MAC_ARM_PLATFORM = 'macos_arm';
         this.bridgeExecutablePath = '';
         this.bridgePath = '';
-        this.bridgeArtifactoryURL = constants.BRIDGE_CLI_ARTIFACTORY_URL;
-        this.bridgeUrlPattern = this.bridgeArtifactoryURL.concat('$version/bridge-cli-bundle-$version-$platform.zip');
-        this.bridgeUrlLatestPattern = this.bridgeArtifactoryURL.concat('latest/bridge-cli-bundle-$platform.zip');
+        this.bridgeArtifactoryURL = this.getArtifactoryBaseUrl();
+        this.bridgeUrlPattern = this.bridgeArtifactoryURL.concat(`$version/${this.getBundleName()}-$version-$platform.zip`);
+        this.bridgeUrlLatestPattern = this.bridgeArtifactoryURL.concat(`latest/${this.getBundleName()}-$platform.zip`);
+    }
+    // FIPS-compliant bundle when FedRAMP mode is enabled, standard bundle otherwise
+    getBundleName() {
+        return (0, utility_1.parseToBoolean)(inputs.FEDRAMP_MODE) ? constants.BRIDGE_CLI_FIPS_BUNDLE_NAME : constants.BRIDGE_CLI_BUNDLE_NAME;
+    }
+    getArtifactoryBaseUrl() {
+        return constants.BRIDGE_CLI_ARTIFACTORY_BASE_URL.concat(this.getBundleName(), '/');
+    }
+    // Default install root (e.g. <home>/bridge-cli-bundle or <home>/bridge-cli-fips-bundle)
+    getDefaultPathForBundle(defaultPath) {
+        return defaultPath.replace(constants.BRIDGE_CLI_BUNDLE_NAME, this.getBundleName());
     }
     getBridgeDefaultPath() {
         let bridgeDefaultPath = '';
-        const subFolder = 'bridge-cli-bundle-'.concat(this.getOSPlatform());
+        const subFolder = this.getBundleName().concat('-', this.getOSPlatform());
         const osName = process.platform;
         if (osName === application_constants_1.MAC_PLATFORM_NAME) {
-            bridgeDefaultPath = path_1.default.join(process.env['HOME'], application_constants_1.BRIDGE_CLI_DEFAULT_PATH_MAC, subFolder);
+            bridgeDefaultPath = path_1.default.join(process.env['HOME'], this.getDefaultPathForBundle(application_constants_1.BRIDGE_CLI_DEFAULT_PATH_MAC), subFolder);
         }
         else if (osName === application_constants_1.LINUX_PLATFORM_NAME) {
-            bridgeDefaultPath = path_1.default.join(process.env['HOME'], application_constants_1.BRIDGE_CLI_DEFAULT_PATH_LINUX, subFolder);
+            bridgeDefaultPath = path_1.default.join(process.env['HOME'], this.getDefaultPathForBundle(application_constants_1.BRIDGE_CLI_DEFAULT_PATH_LINUX), subFolder);
         }
         else if (osName === application_constants_1.WINDOWS_PLATFORM_NAME) {
-            bridgeDefaultPath = path_1.default.join(process.env['USERPROFILE'], application_constants_1.BRIDGE_CLI_DEFAULT_PATH_WINDOWS, subFolder);
+            bridgeDefaultPath = path_1.default.join(process.env['USERPROFILE'], this.getDefaultPathForBundle(application_constants_1.BRIDGE_CLI_DEFAULT_PATH_WINDOWS), subFolder);
         }
         return bridgeDefaultPath;
     }
@@ -474,13 +521,13 @@ class Bridge {
         let bridgeCLIDefaultPath = '';
         const osName = process.platform;
         if (osName === application_constants_1.MAC_PLATFORM_NAME) {
-            bridgeCLIDefaultPath = path_1.default.join(process.env['HOME'], application_constants_1.BRIDGE_CLI_DEFAULT_PATH_MAC);
+            bridgeCLIDefaultPath = path_1.default.join(process.env['HOME'], this.getDefaultPathForBundle(application_constants_1.BRIDGE_CLI_DEFAULT_PATH_MAC));
         }
         else if (osName === application_constants_1.LINUX_PLATFORM_NAME) {
-            bridgeCLIDefaultPath = path_1.default.join(process.env['HOME'], application_constants_1.BRIDGE_CLI_DEFAULT_PATH_LINUX);
+            bridgeCLIDefaultPath = path_1.default.join(process.env['HOME'], this.getDefaultPathForBundle(application_constants_1.BRIDGE_CLI_DEFAULT_PATH_LINUX));
         }
         else if (osName === application_constants_1.WINDOWS_PLATFORM_NAME) {
-            bridgeCLIDefaultPath = path_1.default.join(process.env['USERPROFILE'], application_constants_1.BRIDGE_CLI_DEFAULT_PATH_WINDOWS);
+            bridgeCLIDefaultPath = path_1.default.join(process.env['USERPROFILE'], this.getDefaultPathForBundle(application_constants_1.BRIDGE_CLI_DEFAULT_PATH_WINDOWS));
         }
         return bridgeCLIDefaultPath;
     }
@@ -540,11 +587,11 @@ class Bridge {
                 let bridgeVersion = '';
                 if (inputs.BRIDGE_CLI_DOWNLOAD_URL) {
                     bridgeUrl = inputs_1.BRIDGE_CLI_DOWNLOAD_URL;
-                    const versionInfo = bridgeUrl.match('.*bridge-cli-bundle-([0-9.]+[a-zA-Z0-9]*).*');
+                    const versionInfo = bridgeUrl.match(`.*${this.getBundleName()}-([0-9.]+[a-zA-Z0-9]*).*`);
                     if (versionInfo != null) {
                         bridgeVersion = versionInfo[1];
                         if (!bridgeVersion) {
-                            const regex = /\w*(bridge-cli-bundle-(win64|linux64|linux_arm|macosx|macos_arm).zip)/;
+                            const regex = new RegExp(`\\w*(${this.getBundleName()}-(win64|linux64|linux_arm|macosx|macos_arm).zip)`);
                             bridgeVersion = yield this.getBridgeVersionFromLatestURL(bridgeUrl.replace(regex, 'versions.txt'));
                         }
                     }
@@ -567,6 +614,11 @@ class Bridge {
                 if (!(yield this.checkIfBridgeExists(bridgeVersion))) {
                     (0, core_1.info)('Downloading and configuring Bridge from URL - '.concat(bridgeUrl));
                     const downloadResponse = yield (0, download_utility_1.getRemoteFile)(tempDir, bridgeUrl);
+                    // FedRAMP CHECK 1: verify the downloaded ZIP signature before extraction (fail closed)
+                    if ((0, utility_1.parseToBoolean)(inputs.FEDRAMP_MODE)) {
+                        const signatureFilePath = yield (0, bridge_integrity_1.downloadSignatureFile)(bridgeUrl, tempDir);
+                        yield (0, bridge_integrity_1.verifyBundleSignature)(downloadResponse.filePath, signatureFilePath);
+                    }
                     let pathSeprator = '';
                     if (process.platform === application_constants_1.WINDOWS_PLATFORM_NAME) {
                         pathSeprator = `\\`;
@@ -575,7 +627,7 @@ class Bridge {
                         pathSeprator = `/`;
                     }
                     const extractZippedFilePath = inputs_1.BRIDGE_CLI_INSTALL_DIRECTORY_KEY || this.getBridgeCLIDownloadDefaultPath();
-                    this.bridgePath = path_1.default.join(extractZippedFilePath, 'bridge-cli-bundle-'.concat(this.getOSPlatform()));
+                    this.bridgePath = path_1.default.join(extractZippedFilePath, this.getBundleName().concat('-', this.getOSPlatform()));
                     // Clear the existing bridge, if available so we will not have duplicate or extra bridge folder
                     (0, core_1.info)('Clear the existing bridge folder, if available from '.concat(this.bridgePath));
                     if (fs_1.default.existsSync(this.bridgePath)) {
@@ -735,6 +787,12 @@ class Bridge {
         }
         return isARM && isValidVersionForARM ? armPlatform : defaultPlatform;
     }
+    // FedRAMP: the FIPS bundle has no macOS Intel (macosx) build, so never build a URL for it
+    assertFipsPlatformSupported(platform) {
+        if ((0, utility_1.parseToBoolean)(inputs.FEDRAMP_MODE) && platform === this.MAC_PLATFORM) {
+            throw new Error(constants.FEDRAMP_MAC_INTEL_UNSUPPORTED_ERROR);
+        }
+    }
     getVersionUrl(version) {
         const osName = process.platform;
         let bridgeDownloadUrl = this.bridgeUrlPattern.replace('$version', version);
@@ -743,6 +801,7 @@ class Bridge {
             const isARM = !os_1.default.cpus()[0].model.includes('Intel');
             const isValidVersionForARM = semver_1.default.gte(version, constants.MIN_SUPPORTED_BRIDGE_CLI_MAC_ARM_VERSION);
             const platform = this.selectPlatform(version, isARM, isValidVersionForARM, this.MAC_ARM_PLATFORM, this.MAC_PLATFORM, constants.MIN_SUPPORTED_BRIDGE_CLI_MAC_ARM_VERSION);
+            this.assertFipsPlatformSupported(platform);
             bridgeDownloadUrl = bridgeDownloadUrl.replace('$platform', platform);
         }
         else if (osName === application_constants_1.LINUX_PLATFORM_NAME) {
@@ -761,7 +820,9 @@ class Bridge {
         let bridgeDownloadUrl = this.bridgeUrlLatestPattern;
         if (osName === application_constants_1.MAC_PLATFORM_NAME) {
             const isARM = !os_1.default.cpus()[0].model.includes('Intel');
-            bridgeDownloadUrl = bridgeDownloadUrl.replace('$platform', isARM ? this.MAC_ARM_PLATFORM : this.MAC_PLATFORM);
+            const latestMacPlatform = isARM ? this.MAC_ARM_PLATFORM : this.MAC_PLATFORM;
+            this.assertFipsPlatformSupported(latestMacPlatform);
+            bridgeDownloadUrl = bridgeDownloadUrl.replace('$platform', latestMacPlatform);
         }
         else if (osName === application_constants_1.LINUX_PLATFORM_NAME) {
             const isARM = /^(arm.*|aarch.*)$/.test(process.arch);
@@ -792,7 +853,7 @@ class Bridge {
         return __awaiter(this, void 0, void 0, function* () {
             try {
                 const contents = (0, fs_1.readFileSync)(bridgeVersionFilePath, 'utf-8');
-                return contents.includes('bridge-cli-bundle: '.concat(bridgeVersion));
+                return contents.includes(`${this.getBundleName()}: `.concat(bridgeVersion));
             }
             catch (e) {
                 (0, core_1.info)('Error reading version file content: '.concat(e.message));
@@ -826,7 +887,7 @@ class Bridge {
                             const htmlResponse = response.body.trim();
                             const lines = htmlResponse.split('\n');
                             for (const line of lines) {
-                                if (line.includes('bridge-cli-bundle')) {
+                                if (line.includes(this.getBundleName())) {
                                     return line.split(':')[1].trim();
                                 }
                             }
@@ -855,7 +916,7 @@ class Bridge {
                 if (!(0, utility_1.checkIfPathExists)(this.bridgePath)) {
                     throw new Error(constants.BRIDGE_INSTALL_DIRECTORY_NOT_FOUND_ERROR);
                 }
-                let folderName = 'bridge-cli-bundle-'.concat(this.getOSPlatform());
+                let folderName = this.getBundleName().concat('-', this.getOSPlatform());
                 if (process.platform === application_constants_1.WINDOWS_PLATFORM_NAME) {
                     folderName = `\\${folderName}`;
                 }
@@ -871,6 +932,50 @@ class Bridge {
                     throw new Error(constants.BRIDGE_DEFAULT_DIRECTORY_NOT_FOUND_ERROR);
                 }
             }
+        });
+    }
+    // FedRAMP: the resolved Bridge CLI (air-gap, install directory, cached or freshly downloaded) must be the FIPS bundle.
+    // The FIPS bundle is identified by its bridge-cli-fips-bundle entry in versions.txt. Fails closed.
+    verifyFipsBridge() {
+        return __awaiter(this, void 0, void 0, function* () {
+            if (!(0, utility_1.parseToBoolean)(inputs.FEDRAMP_MODE)) {
+                return;
+            }
+            const versionFilePath = path_1.default.join(this.bridgePath, 'versions.txt');
+            if (!this.bridgePath || !(0, utility_1.checkIfPathExists)(versionFilePath)) {
+                throw new Error(constants.FEDRAMP_BRIDGE_NOT_FIPS_ERROR);
+            }
+            let contents = '';
+            try {
+                contents = (0, fs_1.readFileSync)(versionFilePath, 'utf-8');
+            }
+            catch (e) {
+                (0, core_1.debug)('Unable to read the Bridge CLI version file for FIPS verification: '.concat(e.message));
+                throw new Error(constants.FEDRAMP_BRIDGE_NOT_FIPS_ERROR);
+            }
+            const fipsEntry = new RegExp(`^\\s*${constants.BRIDGE_CLI_FIPS_BUNDLE_NAME}\\s*:`, 'm');
+            if (!fipsEntry.test(contents)) {
+                throw new Error(constants.FEDRAMP_BRIDGE_NOT_FIPS_ERROR);
+            }
+            (0, core_1.info)('Verified that the Bridge CLI is the FIPS-compliant bundle');
+        });
+    }
+    // FedRAMP CHECK 2: all files of the resolved bundle (downloaded, cached, air-gap or pre-installed) must match manifest.json
+    verifyBundleIntegrity() {
+        return __awaiter(this, void 0, void 0, function* () {
+            if (!(0, utility_1.parseToBoolean)(inputs.FEDRAMP_MODE)) {
+                return;
+            }
+            yield (0, bridge_integrity_1.verifyBundleFiles)(this.bridgePath, (0, bridge_integrity_1.readManifest)(this.bridgePath));
+        });
+    }
+    // FedRAMP CHECK 3: re-verify the bridge-cli binary immediately before execution
+    verifyBinaryIntegrity() {
+        return __awaiter(this, void 0, void 0, function* () {
+            if (!(0, utility_1.parseToBoolean)(inputs.FEDRAMP_MODE)) {
+                return;
+            }
+            yield (0, bridge_integrity_1.verifyBridgeBinary)(this.bridgePath, (0, bridge_integrity_1.readManifest)(this.bridgePath));
         });
     }
     setBridgeExecutablePath() {
@@ -940,6 +1045,248 @@ class Bridge {
     }
 }
 exports.Bridge = Bridge;
+
+
+/***/ }),
+
+/***/ 19644:
+/***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
+
+"use strict";
+
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+var __asyncValues = (this && this.__asyncValues) || function (o) {
+    if (!Symbol.asyncIterator) throw new TypeError("Symbol.asyncIterator is not defined.");
+    var m = o[Symbol.asyncIterator], i;
+    return m ? m.call(o) : (o = typeof __values === "function" ? __values(o) : o[Symbol.iterator](), i = {}, verb("next"), verb("throw"), verb("return"), i[Symbol.asyncIterator] = function () { return this; }, i);
+    function verb(n) { i[n] = o[n] && function (v) { return new Promise(function (resolve, reject) { v = o[n](v), settle(resolve, reject, v.done, v.value); }); }; }
+    function settle(resolve, reject, d, v) { Promise.resolve(v).then(function(v) { resolve({ value: v, done: d }); }, reject); }
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", ({ value: true }));
+exports.downloadSignatureFile = downloadSignatureFile;
+exports.verifyBundleSignature = verifyBundleSignature;
+exports.readManifest = readManifest;
+exports.verifyBundleFiles = verifyBundleFiles;
+exports.verifyBridgeBinary = verifyBridgeBinary;
+const crypto = __importStar(__nccwpck_require__(76982));
+const fs = __importStar(__nccwpck_require__(79896));
+const path_1 = __importDefault(__nccwpck_require__(16928));
+const core_1 = __nccwpck_require__(37484);
+const constants = __importStar(__nccwpck_require__(95698));
+const tool_cache_local_1 = __nccwpck_require__(21816);
+// FedRAMP Bridge CLI integrity checks (SI-7). All failures fail closed: they throw and are never overridable.
+//   CHECK 1: verify the downloaded ZIP signature (ECDSA P-256 + SHA-256) before extraction
+//   CHECK 2: verify every extracted file against manifest.json (SHA-256, executable bit, no extra files)
+//   CHECK 3: re-verify the bridge-cli binary immediately before execution
+const LOG_PREFIX = '[FedRAMP integrity]';
+const BRIDGE_BINARY_NAMES = ['bridge-cli', 'bridge-cli.exe'];
+const MAX_REPORTED_PROBLEMS = 10;
+// Audit log the failure (details never include secrets or key material) and fail closed
+function fail(check, detail, message) {
+    (0, core_1.error)(`${LOG_PREFIX} ${check} failed: ${detail}`);
+    throw new Error(message);
+}
+function sha256File(filePath) {
+    return __awaiter(this, void 0, void 0, function* () {
+        var _a, e_1, _b, _c;
+        const hash = crypto.createHash('sha256');
+        try {
+            for (var _d = true, _e = __asyncValues(fs.createReadStream(filePath)), _f; _f = yield _e.next(), _a = _f.done, !_a; _d = true) {
+                _c = _f.value;
+                _d = false;
+                const chunk = _c;
+                hash.update(chunk);
+            }
+        }
+        catch (e_1_1) { e_1 = { error: e_1_1 }; }
+        finally {
+            try {
+                if (!_d && !_a && (_b = _e.return)) yield _b.call(_e);
+            }
+            finally { if (e_1) throw e_1.error; }
+        }
+        return hash.digest('hex');
+    });
+}
+// Downloads <bundle>.zip.sig next to the downloaded bundle
+function downloadSignatureFile(bundleUrl, destDir) {
+    return __awaiter(this, void 0, void 0, function* () {
+        try {
+            const signatureUrl = new URL(bundleUrl);
+            signatureUrl.pathname = signatureUrl.pathname.concat(constants.BRIDGE_CLI_SIGNATURE_FILE_SUFFIX);
+            const destFile = path_1.default.join(destDir, path_1.default.basename(signatureUrl.pathname));
+            return yield (0, tool_cache_local_1.downloadTool)(signatureUrl.toString(), destFile);
+        }
+        catch (e) {
+            return fail('CHECK 1', `signature file download failed (${e.message})`, constants.FEDRAMP_INTEGRITY_SIGNATURE_DOWNLOAD_ERROR);
+        }
+    });
+}
+// CHECK 1: the signature file holds a base64-encoded DER ECDSA signature over the ZIP bytes
+function verifyBundleSignature(zipFilePath_1, signatureFilePath_1) {
+    return __awaiter(this, arguments, void 0, function* (zipFilePath, signatureFilePath, publicKeyPem = constants.BRIDGE_CLI_SIGNING_PUBLIC_KEY_PEM) {
+        var _a, e_2, _b, _c;
+        if (!publicKeyPem) {
+            fail('CHECK 1', 'signing public key is not configured', constants.FEDRAMP_INTEGRITY_PUBLIC_KEY_MISSING_ERROR);
+        }
+        let valid = false;
+        try {
+            const signature = Buffer.from(fs.readFileSync(signatureFilePath, 'utf-8').trim(), 'base64');
+            const verifier = crypto.createVerify('sha256');
+            try {
+                for (var _d = true, _e = __asyncValues(fs.createReadStream(zipFilePath)), _f; _f = yield _e.next(), _a = _f.done, !_a; _d = true) {
+                    _c = _f.value;
+                    _d = false;
+                    const chunk = _c;
+                    verifier.update(chunk);
+                }
+            }
+            catch (e_2_1) { e_2 = { error: e_2_1 }; }
+            finally {
+                try {
+                    if (!_d && !_a && (_b = _e.return)) yield _b.call(_e);
+                }
+                finally { if (e_2) throw e_2.error; }
+            }
+            valid = verifier.verify({ key: publicKeyPem, dsaEncoding: 'der' }, signature);
+        }
+        catch (e) {
+            debugReason(e);
+            valid = false;
+        }
+        if (!valid) {
+            fail('CHECK 1', `signature verification failed for ${path_1.default.basename(zipFilePath)}`, constants.FEDRAMP_INTEGRITY_SIGNATURE_INVALID_ERROR);
+        }
+        (0, core_1.info)(`${LOG_PREFIX} CHECK 1 passed: signature verified for ${path_1.default.basename(zipFilePath)}`);
+    });
+}
+function debugReason(e) {
+    // Reason is logged without any key or signature content
+    (0, core_1.info)(`${LOG_PREFIX} signature verification error: ${e.name}`);
+}
+function readManifest(bundleDir) {
+    const manifestPath = path_1.default.join(bundleDir, constants.BRIDGE_CLI_MANIFEST_FILE_NAME);
+    let parsed;
+    try {
+        parsed = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+    }
+    catch (_a) {
+        return fail('manifest', `${constants.BRIDGE_CLI_MANIFEST_FILE_NAME} could not be read or parsed`, constants.FEDRAMP_INTEGRITY_MANIFEST_INVALID_ERROR);
+    }
+    const files = parsed === null || parsed === void 0 ? void 0 : parsed.files;
+    if (!Array.isArray(files) || files.length === 0) {
+        return fail('manifest', 'no files are listed', constants.FEDRAMP_INTEGRITY_MANIFEST_INVALID_ERROR);
+    }
+    const seen = new Set();
+    const entries = [];
+    for (const file of files) {
+        const relativePath = typeof (file === null || file === void 0 ? void 0 : file.path) === 'string' ? file.path.replace(/\\/g, '/') : '';
+        const sha256 = typeof (file === null || file === void 0 ? void 0 : file.sha256) === 'string' ? file.sha256.toLowerCase() : '';
+        const unsafePath = !relativePath || path_1.default.isAbsolute(relativePath) || /^[a-zA-Z]:/.test(relativePath) || relativePath.split('/').includes('..');
+        if (unsafePath || !/^[a-f0-9]{64}$/.test(sha256) || seen.has(relativePath)) {
+            return fail('manifest', 'an entry has an invalid, unsafe or duplicate path, or an invalid sha256', constants.FEDRAMP_INTEGRITY_MANIFEST_INVALID_ERROR);
+        }
+        seen.add(relativePath);
+        entries.push({ path: relativePath, sha256, executable: typeof file.executable === 'boolean' ? file.executable : undefined });
+    }
+    return { files: entries };
+}
+function listFiles(rootDir, currentDir = rootDir) {
+    const result = [];
+    for (const dirent of fs.readdirSync(currentDir, { withFileTypes: true })) {
+        const fullPath = path_1.default.join(currentDir, dirent.name);
+        if (dirent.isDirectory()) {
+            result.push(...listFiles(rootDir, fullPath));
+        }
+        else {
+            result.push(path_1.default.relative(rootDir, fullPath).replace(/\\/g, '/'));
+        }
+    }
+    return result;
+}
+// CHECK 2: every file must match the manifest, and no extra files may exist
+function verifyBundleFiles(bundleDir, manifest) {
+    return __awaiter(this, void 0, void 0, function* () {
+        const problems = [];
+        const root = path_1.default.resolve(bundleDir);
+        for (const entry of manifest.files) {
+            const fullPath = path_1.default.resolve(root, entry.path);
+            if (!fullPath.startsWith(root.concat(path_1.default.sep)) || !fs.existsSync(fullPath)) {
+                problems.push(`missing: ${entry.path}`);
+                continue;
+            }
+            if ((yield sha256File(fullPath)) !== entry.sha256) {
+                problems.push(`hash mismatch: ${entry.path}`);
+            }
+            if (process.platform !== 'win32' && entry.executable !== undefined) {
+                const isExecutable = (fs.statSync(fullPath).mode & 0o111) !== 0;
+                if (isExecutable !== entry.executable) {
+                    problems.push(`executable bit mismatch: ${entry.path}`);
+                }
+            }
+        }
+        const expected = new Set(manifest.files.map(entry => entry.path));
+        for (const relativePath of listFiles(root)) {
+            if (relativePath !== constants.BRIDGE_CLI_MANIFEST_FILE_NAME && !expected.has(relativePath)) {
+                problems.push(`unexpected file: ${relativePath}`);
+            }
+        }
+        if (problems.length > 0) {
+            problems.forEach(problem => (0, core_1.error)(`${LOG_PREFIX} CHECK 2 failed: ${problem}`));
+            const summary = problems.slice(0, MAX_REPORTED_PROBLEMS).join('; ').concat(problems.length > MAX_REPORTED_PROBLEMS ? `; and ${problems.length - MAX_REPORTED_PROBLEMS} more` : '');
+            throw new Error(constants.FEDRAMP_INTEGRITY_FILE_MISMATCH_ERROR.replace('{0}', summary));
+        }
+        (0, core_1.info)(`${LOG_PREFIX} CHECK 2 passed: ${manifest.files.length} files verified against ${constants.BRIDGE_CLI_MANIFEST_FILE_NAME}`);
+    });
+}
+// CHECK 3: re-hash the bridge-cli binary right before it is executed
+function verifyBridgeBinary(bundleDir, manifest) {
+    return __awaiter(this, void 0, void 0, function* () {
+        const entry = manifest.files.find(file => BRIDGE_BINARY_NAMES.includes(file.path));
+        if (!entry) {
+            fail('CHECK 3', 'the bridge-cli binary is not listed in the manifest', constants.FEDRAMP_INTEGRITY_BINARY_MISMATCH_ERROR);
+        }
+        const binaryPath = path_1.default.join(bundleDir, entry.path);
+        if (!fs.existsSync(binaryPath) || (yield sha256File(binaryPath)) !== entry.sha256) {
+            fail('CHECK 3', `${entry.path} does not match the manifest`, constants.FEDRAMP_INTEGRITY_BINARY_MISMATCH_ERROR);
+        }
+        (0, core_1.info)(`${LOG_PREFIX} CHECK 3 passed: ${entry.path} verified immediately before execution`);
+    });
+}
 
 
 /***/ }),
@@ -1204,123 +1551,124 @@ var __importStar = (this && this.__importStar) || function (mod) {
     __setModuleDefault(result, mod);
     return result;
 };
-var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14, _15, _16, _17, _18, _19, _20, _21, _22, _23, _24, _25, _26, _27, _28, _29, _30, _31, _32, _33, _34, _35, _36, _37, _38, _39, _40, _41, _42, _43, _44, _45, _46, _47, _48, _49, _50, _51, _52, _53, _54, _55, _56, _57, _58, _59, _60, _61, _62, _63, _64, _65, _66, _67, _68, _69, _70, _71, _72, _73, _74, _75, _76, _77, _78, _79, _80;
+var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14, _15, _16, _17, _18, _19, _20, _21, _22, _23, _24, _25, _26, _27, _28, _29, _30, _31, _32, _33, _34, _35, _36, _37, _38, _39, _40, _41, _42, _43, _44, _45, _46, _47, _48, _49, _50, _51, _52, _53, _54, _55, _56, _57, _58, _59, _60, _61, _62, _63, _64, _65, _66, _67, _68, _69, _70, _71, _72, _73, _74, _75, _76, _77, _78, _79, _80, _81;
 Object.defineProperty(exports, "__esModule", ({ value: true }));
-exports.POLARIS_FIXPR_UPGRADE_GUIDANCE = exports.POLARIS_FIXPR_MAXCOUNT = exports.POLARIS_FIXPR_ENABLED = exports.POLARIS_EXTERNALISSUES_MAXCOUNT = exports.POLARIS_EXTERNALISSUES_GROUPSCAISSUES = exports.POLARIS_EXTERNALISSUES_TYPES = exports.POLARIS_EXTERNALISSUES_SEVERITIES = exports.POLARIS_EXTERNALISSUES_CREATE = exports.PROJECT_SOURCE_EXCLUDES = exports.PROJECT_SOURCE_PRESERVESYMLINKS = exports.PROJECT_SOURCE_ARCHIVE = exports.PROJECT_DIRECTORY = exports.POLARIS_ASSESSMENT_MODE = exports.POLARIS_WAITFORSCAN = exports.POLARIS_UPLOAD_SARIF_REPORT = exports.POLARIS_REPORTS_SARIF_ISSUE_TYPES = exports.POLARIS_REPORTS_SARIF_GROUP_SCA_ISSUES = exports.POLARIS_REPORTS_SARIF_SEVERITIES = exports.POLARIS_REPORTS_SARIF_FILE_PATH = exports.POLARIS_REPORTS_SARIF_CREATE = exports.POLARIS_CONTAINER_NAME = exports.POLARIS_ARTIFACT_TO_UPLOAD = exports.POLARIS_TEST_SCA_LOCATION = exports.POLARIS_TEST_SAST_LOCATION = exports.POLARIS_TEST_SAST_TYPE = exports.POLARIS_TEST_SCA_TYPE = exports.POLARIS_PARENT_BRANCH_NAME = exports.POLARIS_BRANCH_NAME = exports.POLARIS_PRCOMMENT_FILTER_ISSUETYPES = exports.POLARIS_PRCOMMENT_SEVERITIES = exports.POLARIS_PRCOMMENT_ENABLED = exports.POLARIS_SERVER_URL = exports.POLARIS_ASSESSMENT_TYPES = exports.POLARIS_PROJECT_NAME = exports.POLARIS_APPLICATION_NAME = exports.POLARIS_ACCESS_TOKEN = exports.DETECT_EXECUTION_PATH = exports.COVERITY_EXECUTION_PATH = exports.SRM_WAITFORSCAN = exports.SRM_BRANCH_PARENT = exports.SRM_BRANCH_NAME = exports.SRM_PROJECT_ID = exports.SRM_PROJECT_NAME = exports.SRM_ASSESSMENT_TYPES = exports.SRM_API_KEY = exports.SRM_URL = exports.BRIDGE_CLI_DOWNLOAD_VERSION = exports.BRIDGE_CLI_DOWNLOAD_URL = exports.ENABLE_NETWORK_AIR_GAP = exports.BRIDGE_CLI_INSTALL_DIRECTORY_KEY = void 0;
-exports.NETWORK_SSL_CERT_FILE = exports.POLARIS_POLICY_BADGES_MAX_COUNT = exports.POLARIS_POLICY_BADGES_CREATE = exports.DIAGNOSTICS_RETENTION_DAYS = exports.INCLUDE_DIAGNOSTICS = exports.GITHUB_TOKEN = exports.BLACKDUCKSCA_POLICY_BADGES_MAX_COUNT = exports.BLACKDUCKSCA_POLICY_BADGES_CREATE = exports.DETECT_ARGS = exports.DETECT_CONFIG_PATH = exports.DETECT_SEARCH_DEPTH = exports.BLACKDUCKSCA_EXTERNALISSUES_MAXCOUNT = exports.BLACKDUCKSCA_EXTERNALISSUES_GROUPSCAISSUES = exports.BLACKDUCKSCA_EXTERNALISSUES_SEVERITIES = exports.BLACKDUCKSCA_EXTERNALISSUES_CREATE = exports.BLACKDUCKSCA_WAITFORSCAN = exports.BLACKDUCK_UPLOAD_SARIF_REPORT = exports.BLACKDUCKSCA_REPORTS_SARIF_GROUP_SCA_ISSUES = exports.BLACKDUCKSCA_REPORTS_SARIF_SEVERITIES = exports.BLACKDUCKSCA_REPORTS_SARIF_FILE_PATH = exports.BLACKDUCKSCA_REPORTS_SARIF_CREATE = exports.BLACKDUCKSCA_FIXPR_UPGRADE_GUIDANCE = exports.BLACKDUCKSCA_FIXPR_FILTER_SEVERITIES = exports.BLACKDUCKSCA_FIXPR_CREATE_SINGLE_PR = exports.BLACKDUCKSCA_FIXPR_MAX_COUNT = exports.BLACKDUCKSCA_PRCOMMENT_ENABLED = exports.BLACKDUCKSCA_FIXPR_ENABLED = exports.BLACKDUCKSCA_SCAN_FAILURE_SEVERITIES = exports.BLACKDUCKSCA_SCAN_FULL = exports.DETECT_INSTALL_DIRECTORY = exports.BLACKDUCKSCA_TOKEN = exports.BLACKDUCKSCA_URL = exports.COVERITY_ARGS = exports.COVERITY_CONFIG_PATH = exports.COVERITY_CLEAN_COMMAND = exports.COVERITY_BUILD_COMMAND = exports.COVERITY_WAITFORSCAN = exports.COVERITY_VERSION = exports.COVERITY_LOCAL = exports.COVERITY_PRCOMMENT_IMPACTS = exports.COVERITY_PRCOMMENT_ENABLED = exports.COVERITY_POLICY_VIEW = exports.COVERITY_INSTALL_DIRECTORY = exports.COVERITY_STREAM_NAME = exports.COVERITY_PROJECT_NAME = exports.COVERITY_PASSPHRASE = exports.COVERITY_USER = exports.COVERITY_URL = exports.POLARIS_FIXPR_FILTER_ISSUETYPES = exports.POLARIS_FIXPR_FILTER_SEVERITIES = void 0;
-exports.MARK_BUILD_STATUS = exports.RETURN_STATUS = exports.NETWORK_SSL_TRUST_ALL = void 0;
+exports.POLARIS_FIXPR_MAXCOUNT = exports.POLARIS_FIXPR_ENABLED = exports.POLARIS_EXTERNALISSUES_MAXCOUNT = exports.POLARIS_EXTERNALISSUES_GROUPSCAISSUES = exports.POLARIS_EXTERNALISSUES_TYPES = exports.POLARIS_EXTERNALISSUES_SEVERITIES = exports.POLARIS_EXTERNALISSUES_CREATE = exports.PROJECT_SOURCE_EXCLUDES = exports.PROJECT_SOURCE_PRESERVESYMLINKS = exports.PROJECT_SOURCE_ARCHIVE = exports.PROJECT_DIRECTORY = exports.POLARIS_ASSESSMENT_MODE = exports.POLARIS_WAITFORSCAN = exports.POLARIS_UPLOAD_SARIF_REPORT = exports.POLARIS_REPORTS_SARIF_ISSUE_TYPES = exports.POLARIS_REPORTS_SARIF_GROUP_SCA_ISSUES = exports.POLARIS_REPORTS_SARIF_SEVERITIES = exports.POLARIS_REPORTS_SARIF_FILE_PATH = exports.POLARIS_REPORTS_SARIF_CREATE = exports.POLARIS_CONTAINER_NAME = exports.POLARIS_ARTIFACT_TO_UPLOAD = exports.POLARIS_TEST_SCA_LOCATION = exports.POLARIS_TEST_SAST_LOCATION = exports.POLARIS_TEST_SAST_TYPE = exports.POLARIS_TEST_SCA_TYPE = exports.POLARIS_PARENT_BRANCH_NAME = exports.POLARIS_BRANCH_NAME = exports.POLARIS_PRCOMMENT_FILTER_ISSUETYPES = exports.POLARIS_PRCOMMENT_SEVERITIES = exports.POLARIS_PRCOMMENT_ENABLED = exports.POLARIS_SERVER_URL = exports.POLARIS_ASSESSMENT_TYPES = exports.POLARIS_PROJECT_NAME = exports.POLARIS_APPLICATION_NAME = exports.POLARIS_ACCESS_TOKEN = exports.DETECT_EXECUTION_PATH = exports.COVERITY_EXECUTION_PATH = exports.SRM_WAITFORSCAN = exports.SRM_BRANCH_PARENT = exports.SRM_BRANCH_NAME = exports.SRM_PROJECT_ID = exports.SRM_PROJECT_NAME = exports.SRM_ASSESSMENT_TYPES = exports.SRM_API_KEY = exports.SRM_URL = exports.BRIDGE_CLI_DOWNLOAD_VERSION = exports.BRIDGE_CLI_DOWNLOAD_URL = exports.FEDRAMP_MODE = exports.ENABLE_NETWORK_AIR_GAP = exports.BRIDGE_CLI_INSTALL_DIRECTORY_KEY = void 0;
+exports.POLARIS_POLICY_BADGES_MAX_COUNT = exports.POLARIS_POLICY_BADGES_CREATE = exports.DIAGNOSTICS_RETENTION_DAYS = exports.INCLUDE_DIAGNOSTICS = exports.GITHUB_TOKEN = exports.BLACKDUCKSCA_POLICY_BADGES_MAX_COUNT = exports.BLACKDUCKSCA_POLICY_BADGES_CREATE = exports.DETECT_ARGS = exports.DETECT_CONFIG_PATH = exports.DETECT_SEARCH_DEPTH = exports.BLACKDUCKSCA_EXTERNALISSUES_MAXCOUNT = exports.BLACKDUCKSCA_EXTERNALISSUES_GROUPSCAISSUES = exports.BLACKDUCKSCA_EXTERNALISSUES_SEVERITIES = exports.BLACKDUCKSCA_EXTERNALISSUES_CREATE = exports.BLACKDUCKSCA_WAITFORSCAN = exports.BLACKDUCK_UPLOAD_SARIF_REPORT = exports.BLACKDUCKSCA_REPORTS_SARIF_GROUP_SCA_ISSUES = exports.BLACKDUCKSCA_REPORTS_SARIF_SEVERITIES = exports.BLACKDUCKSCA_REPORTS_SARIF_FILE_PATH = exports.BLACKDUCKSCA_REPORTS_SARIF_CREATE = exports.BLACKDUCKSCA_FIXPR_UPGRADE_GUIDANCE = exports.BLACKDUCKSCA_FIXPR_FILTER_SEVERITIES = exports.BLACKDUCKSCA_FIXPR_CREATE_SINGLE_PR = exports.BLACKDUCKSCA_FIXPR_MAX_COUNT = exports.BLACKDUCKSCA_PRCOMMENT_ENABLED = exports.BLACKDUCKSCA_FIXPR_ENABLED = exports.BLACKDUCKSCA_SCAN_FAILURE_SEVERITIES = exports.BLACKDUCKSCA_SCAN_FULL = exports.DETECT_INSTALL_DIRECTORY = exports.BLACKDUCKSCA_TOKEN = exports.BLACKDUCKSCA_URL = exports.COVERITY_ARGS = exports.COVERITY_CONFIG_PATH = exports.COVERITY_CLEAN_COMMAND = exports.COVERITY_BUILD_COMMAND = exports.COVERITY_WAITFORSCAN = exports.COVERITY_VERSION = exports.COVERITY_LOCAL = exports.COVERITY_PRCOMMENT_IMPACTS = exports.COVERITY_PRCOMMENT_ENABLED = exports.COVERITY_POLICY_VIEW = exports.COVERITY_INSTALL_DIRECTORY = exports.COVERITY_STREAM_NAME = exports.COVERITY_PROJECT_NAME = exports.COVERITY_PASSPHRASE = exports.COVERITY_USER = exports.COVERITY_URL = exports.POLARIS_FIXPR_FILTER_ISSUETYPES = exports.POLARIS_FIXPR_FILTER_SEVERITIES = exports.POLARIS_FIXPR_UPGRADE_GUIDANCE = void 0;
+exports.MARK_BUILD_STATUS = exports.RETURN_STATUS = exports.NETWORK_SSL_TRUST_ALL = exports.NETWORK_SSL_CERT_FILE = void 0;
 const core_1 = __nccwpck_require__(37484);
 const constants = __importStar(__nccwpck_require__(95698));
 exports.BRIDGE_CLI_INSTALL_DIRECTORY_KEY = ((_a = (0, core_1.getInput)(constants.BRIDGE_CLI_INSTALL_DIRECTORY_KEY)) === null || _a === void 0 ? void 0 : _a.trim()) || '';
 exports.ENABLE_NETWORK_AIR_GAP = ((_b = (0, core_1.getInput)(constants.NETWORK_AIRGAP_KEY)) === null || _b === void 0 ? void 0 : _b.trim()) || '';
-exports.BRIDGE_CLI_DOWNLOAD_URL = ((_c = (0, core_1.getInput)(constants.BRIDGE_CLI_DOWNLOAD_URL_KEY)) === null || _c === void 0 ? void 0 : _c.trim()) || '';
-exports.BRIDGE_CLI_DOWNLOAD_VERSION = ((_d = (0, core_1.getInput)(constants.BRIDGE_CLI_DOWNLOAD_VERSION_KEY)) === null || _d === void 0 ? void 0 : _d.trim()) || '';
+exports.FEDRAMP_MODE = ((_c = (0, core_1.getInput)(constants.FEDRAMP_MODE_KEY)) === null || _c === void 0 ? void 0 : _c.trim()) || '';
+exports.BRIDGE_CLI_DOWNLOAD_URL = ((_d = (0, core_1.getInput)(constants.BRIDGE_CLI_DOWNLOAD_URL_KEY)) === null || _d === void 0 ? void 0 : _d.trim()) || '';
+exports.BRIDGE_CLI_DOWNLOAD_VERSION = ((_e = (0, core_1.getInput)(constants.BRIDGE_CLI_DOWNLOAD_VERSION_KEY)) === null || _e === void 0 ? void 0 : _e.trim()) || '';
 // Srm related inputs
-exports.SRM_URL = ((_e = (0, core_1.getInput)(constants.SRM_URL_KEY)) === null || _e === void 0 ? void 0 : _e.trim()) || '';
-exports.SRM_API_KEY = ((_f = (0, core_1.getInput)(constants.SRM_API_KEY)) === null || _f === void 0 ? void 0 : _f.trim()) || '';
-exports.SRM_ASSESSMENT_TYPES = ((_g = (0, core_1.getInput)(constants.SRM_ASSESSMENT_TYPES_KEY)) === null || _g === void 0 ? void 0 : _g.trim()) || '';
-exports.SRM_PROJECT_NAME = ((_h = (0, core_1.getInput)(constants.SRM_PROJECT_NAME_KEY)) === null || _h === void 0 ? void 0 : _h.trim()) || '';
-exports.SRM_PROJECT_ID = ((_j = (0, core_1.getInput)(constants.SRM_PROJECT_ID_KEY)) === null || _j === void 0 ? void 0 : _j.trim()) || '';
-exports.SRM_BRANCH_NAME = ((_k = (0, core_1.getInput)(constants.SRM_BRANCH_NAME_KEY)) === null || _k === void 0 ? void 0 : _k.trim()) || '';
-exports.SRM_BRANCH_PARENT = ((_l = (0, core_1.getInput)(constants.SRM_BRANCH_PARENT_KEY)) === null || _l === void 0 ? void 0 : _l.trim()) || '';
-exports.SRM_WAITFORSCAN = ((_m = (0, core_1.getInput)(constants.SRM_WAITFORSCAN_KEY)) === null || _m === void 0 ? void 0 : _m.trim()) || '';
-exports.COVERITY_EXECUTION_PATH = ((_o = (0, core_1.getInput)(constants.COVERITY_EXECUTION_PATH_KEY)) === null || _o === void 0 ? void 0 : _o.trim()) || '';
-exports.DETECT_EXECUTION_PATH = ((_p = (0, core_1.getInput)(constants.DETECT_EXECUTION_PATH_KEY)) === null || _p === void 0 ? void 0 : _p.trim()) || '';
+exports.SRM_URL = ((_f = (0, core_1.getInput)(constants.SRM_URL_KEY)) === null || _f === void 0 ? void 0 : _f.trim()) || '';
+exports.SRM_API_KEY = ((_g = (0, core_1.getInput)(constants.SRM_API_KEY)) === null || _g === void 0 ? void 0 : _g.trim()) || '';
+exports.SRM_ASSESSMENT_TYPES = ((_h = (0, core_1.getInput)(constants.SRM_ASSESSMENT_TYPES_KEY)) === null || _h === void 0 ? void 0 : _h.trim()) || '';
+exports.SRM_PROJECT_NAME = ((_j = (0, core_1.getInput)(constants.SRM_PROJECT_NAME_KEY)) === null || _j === void 0 ? void 0 : _j.trim()) || '';
+exports.SRM_PROJECT_ID = ((_k = (0, core_1.getInput)(constants.SRM_PROJECT_ID_KEY)) === null || _k === void 0 ? void 0 : _k.trim()) || '';
+exports.SRM_BRANCH_NAME = ((_l = (0, core_1.getInput)(constants.SRM_BRANCH_NAME_KEY)) === null || _l === void 0 ? void 0 : _l.trim()) || '';
+exports.SRM_BRANCH_PARENT = ((_m = (0, core_1.getInput)(constants.SRM_BRANCH_PARENT_KEY)) === null || _m === void 0 ? void 0 : _m.trim()) || '';
+exports.SRM_WAITFORSCAN = ((_o = (0, core_1.getInput)(constants.SRM_WAITFORSCAN_KEY)) === null || _o === void 0 ? void 0 : _o.trim()) || '';
+exports.COVERITY_EXECUTION_PATH = ((_p = (0, core_1.getInput)(constants.COVERITY_EXECUTION_PATH_KEY)) === null || _p === void 0 ? void 0 : _p.trim()) || '';
+exports.DETECT_EXECUTION_PATH = ((_q = (0, core_1.getInput)(constants.DETECT_EXECUTION_PATH_KEY)) === null || _q === void 0 ? void 0 : _q.trim()) || '';
 // Polaris related inputs
-exports.POLARIS_ACCESS_TOKEN = ((_q = (0, core_1.getInput)(constants.POLARIS_ACCESS_TOKEN_KEY)) === null || _q === void 0 ? void 0 : _q.trim()) || '';
-exports.POLARIS_APPLICATION_NAME = ((_r = (0, core_1.getInput)(constants.POLARIS_APPLICATION_NAME_KEY)) === null || _r === void 0 ? void 0 : _r.trim()) || '';
-exports.POLARIS_PROJECT_NAME = ((_s = (0, core_1.getInput)(constants.POLARIS_PROJECT_NAME_KEY)) === null || _s === void 0 ? void 0 : _s.trim()) || '';
-exports.POLARIS_ASSESSMENT_TYPES = ((_t = (0, core_1.getInput)(constants.POLARIS_ASSESSMENT_TYPES_KEY)) === null || _t === void 0 ? void 0 : _t.trim()) || '';
-exports.POLARIS_SERVER_URL = ((_u = (0, core_1.getInput)(constants.POLARIS_SERVER_URL_KEY)) === null || _u === void 0 ? void 0 : _u.trim()) || '';
-exports.POLARIS_PRCOMMENT_ENABLED = ((_v = (0, core_1.getInput)(constants.POLARIS_PRCOMMENT_ENABLED_KEY)) === null || _v === void 0 ? void 0 : _v.trim()) || '';
-exports.POLARIS_PRCOMMENT_SEVERITIES = ((_w = (0, core_1.getInput)(constants.POLARIS_PRCOMMENT_SEVERITIES_KEY)) === null || _w === void 0 ? void 0 : _w.trim()) || '';
-exports.POLARIS_PRCOMMENT_FILTER_ISSUETYPES = ((_x = (0, core_1.getInput)(constants.POLARIS_PRCOMMENT_FILTER_ISSUETYPES_KEY)) === null || _x === void 0 ? void 0 : _x.trim()) || '';
-exports.POLARIS_BRANCH_NAME = ((_y = (0, core_1.getInput)(constants.POLARIS_BRANCH_NAME_KEY)) === null || _y === void 0 ? void 0 : _y.trim()) || '';
-exports.POLARIS_PARENT_BRANCH_NAME = ((_z = (0, core_1.getInput)(constants.POLARIS_BRANCH_PARENT_NAME_KEY)) === null || _z === void 0 ? void 0 : _z.trim()) || '';
-exports.POLARIS_TEST_SCA_TYPE = ((_0 = (0, core_1.getInput)(constants.POLARIS_TEST_SCA_TYPE_KEY)) === null || _0 === void 0 ? void 0 : _0.trim()) || '';
-exports.POLARIS_TEST_SAST_TYPE = ((_1 = (0, core_1.getInput)(constants.POLARIS_TEST_SAST_TYPE_KEY)) === null || _1 === void 0 ? void 0 : _1.trim()) || '';
-exports.POLARIS_TEST_SAST_LOCATION = ((_2 = (0, core_1.getInput)(constants.POLARIS_TEST_SAST_LOCATION_KEY)) === null || _2 === void 0 ? void 0 : _2.trim()) || '';
-exports.POLARIS_TEST_SCA_LOCATION = ((_3 = (0, core_1.getInput)(constants.POLARIS_TEST_SCA_LOCATION_KEY)) === null || _3 === void 0 ? void 0 : _3.trim()) || '';
-exports.POLARIS_ARTIFACT_TO_UPLOAD = ((_4 = (0, core_1.getInput)(constants.POLARIS_ARTIFACT_TO_UPLOAD_KEY)) === null || _4 === void 0 ? void 0 : _4.trim()) || '';
-exports.POLARIS_CONTAINER_NAME = ((_5 = (0, core_1.getInput)(constants.POLARIS_CONTAINER_NAME_KEY)) === null || _5 === void 0 ? void 0 : _5.trim()) || '';
-exports.POLARIS_REPORTS_SARIF_CREATE = ((_6 = (0, core_1.getInput)(constants.POLARIS_REPORTS_SARIF_CREATE_KEY)) === null || _6 === void 0 ? void 0 : _6.trim()) || '';
-exports.POLARIS_REPORTS_SARIF_FILE_PATH = ((_7 = (0, core_1.getInput)(constants.POLARIS_REPORTS_SARIF_FILE_PATH_KEY)) === null || _7 === void 0 ? void 0 : _7.trim()) || '';
-exports.POLARIS_REPORTS_SARIF_SEVERITIES = ((_8 = (0, core_1.getInput)(constants.POLARIS_REPORTS_SARIF_SEVERITIES_KEY)) === null || _8 === void 0 ? void 0 : _8.trim()) || '';
-exports.POLARIS_REPORTS_SARIF_GROUP_SCA_ISSUES = ((_9 = (0, core_1.getInput)(constants.POLARIS_REPORTS_SARIF_GROUP_SCA_ISSUES_KEY)) === null || _9 === void 0 ? void 0 : _9.trim()) || '';
-exports.POLARIS_REPORTS_SARIF_ISSUE_TYPES = ((_10 = (0, core_1.getInput)(constants.POLARIS_REPORTS_SARIF_ISSUE_TYPES_KEY)) === null || _10 === void 0 ? void 0 : _10.trim()) || '';
-exports.POLARIS_UPLOAD_SARIF_REPORT = ((_11 = (0, core_1.getInput)(constants.POLARIS_UPLOAD_SARIF_REPORT_KEY)) === null || _11 === void 0 ? void 0 : _11.trim()) || '';
-exports.POLARIS_WAITFORSCAN = ((_12 = (0, core_1.getInput)(constants.POLARIS_WAITFORSCAN_KEY)) === null || _12 === void 0 ? void 0 : _12.trim()) || '';
-exports.POLARIS_ASSESSMENT_MODE = ((_13 = (0, core_1.getInput)(constants.POLARIS_ASSESSMENT_MODE_KEY)) === null || _13 === void 0 ? void 0 : _13.trim()) || '';
-exports.PROJECT_DIRECTORY = ((_14 = (0, core_1.getInput)(constants.PROJECT_DIRECTORY_KEY)) === null || _14 === void 0 ? void 0 : _14.trim()) || '';
-exports.PROJECT_SOURCE_ARCHIVE = ((_15 = (0, core_1.getInput)(constants.PROJECT_SOURCE_ARCHIVE_KEY)) === null || _15 === void 0 ? void 0 : _15.trim()) || '';
-exports.PROJECT_SOURCE_PRESERVESYMLINKS = ((_16 = (0, core_1.getInput)(constants.PROJECT_SOURCE_PRESERVESYMLINKS_KEY)) === null || _16 === void 0 ? void 0 : _16.trim()) || '';
-exports.PROJECT_SOURCE_EXCLUDES = ((_17 = (0, core_1.getInput)(constants.PROJECT_SOURCE_EXCLUDES_KEY)) === null || _17 === void 0 ? void 0 : _17.trim()) || '';
+exports.POLARIS_ACCESS_TOKEN = ((_r = (0, core_1.getInput)(constants.POLARIS_ACCESS_TOKEN_KEY)) === null || _r === void 0 ? void 0 : _r.trim()) || '';
+exports.POLARIS_APPLICATION_NAME = ((_s = (0, core_1.getInput)(constants.POLARIS_APPLICATION_NAME_KEY)) === null || _s === void 0 ? void 0 : _s.trim()) || '';
+exports.POLARIS_PROJECT_NAME = ((_t = (0, core_1.getInput)(constants.POLARIS_PROJECT_NAME_KEY)) === null || _t === void 0 ? void 0 : _t.trim()) || '';
+exports.POLARIS_ASSESSMENT_TYPES = ((_u = (0, core_1.getInput)(constants.POLARIS_ASSESSMENT_TYPES_KEY)) === null || _u === void 0 ? void 0 : _u.trim()) || '';
+exports.POLARIS_SERVER_URL = ((_v = (0, core_1.getInput)(constants.POLARIS_SERVER_URL_KEY)) === null || _v === void 0 ? void 0 : _v.trim()) || '';
+exports.POLARIS_PRCOMMENT_ENABLED = ((_w = (0, core_1.getInput)(constants.POLARIS_PRCOMMENT_ENABLED_KEY)) === null || _w === void 0 ? void 0 : _w.trim()) || '';
+exports.POLARIS_PRCOMMENT_SEVERITIES = ((_x = (0, core_1.getInput)(constants.POLARIS_PRCOMMENT_SEVERITIES_KEY)) === null || _x === void 0 ? void 0 : _x.trim()) || '';
+exports.POLARIS_PRCOMMENT_FILTER_ISSUETYPES = ((_y = (0, core_1.getInput)(constants.POLARIS_PRCOMMENT_FILTER_ISSUETYPES_KEY)) === null || _y === void 0 ? void 0 : _y.trim()) || '';
+exports.POLARIS_BRANCH_NAME = ((_z = (0, core_1.getInput)(constants.POLARIS_BRANCH_NAME_KEY)) === null || _z === void 0 ? void 0 : _z.trim()) || '';
+exports.POLARIS_PARENT_BRANCH_NAME = ((_0 = (0, core_1.getInput)(constants.POLARIS_BRANCH_PARENT_NAME_KEY)) === null || _0 === void 0 ? void 0 : _0.trim()) || '';
+exports.POLARIS_TEST_SCA_TYPE = ((_1 = (0, core_1.getInput)(constants.POLARIS_TEST_SCA_TYPE_KEY)) === null || _1 === void 0 ? void 0 : _1.trim()) || '';
+exports.POLARIS_TEST_SAST_TYPE = ((_2 = (0, core_1.getInput)(constants.POLARIS_TEST_SAST_TYPE_KEY)) === null || _2 === void 0 ? void 0 : _2.trim()) || '';
+exports.POLARIS_TEST_SAST_LOCATION = ((_3 = (0, core_1.getInput)(constants.POLARIS_TEST_SAST_LOCATION_KEY)) === null || _3 === void 0 ? void 0 : _3.trim()) || '';
+exports.POLARIS_TEST_SCA_LOCATION = ((_4 = (0, core_1.getInput)(constants.POLARIS_TEST_SCA_LOCATION_KEY)) === null || _4 === void 0 ? void 0 : _4.trim()) || '';
+exports.POLARIS_ARTIFACT_TO_UPLOAD = ((_5 = (0, core_1.getInput)(constants.POLARIS_ARTIFACT_TO_UPLOAD_KEY)) === null || _5 === void 0 ? void 0 : _5.trim()) || '';
+exports.POLARIS_CONTAINER_NAME = ((_6 = (0, core_1.getInput)(constants.POLARIS_CONTAINER_NAME_KEY)) === null || _6 === void 0 ? void 0 : _6.trim()) || '';
+exports.POLARIS_REPORTS_SARIF_CREATE = ((_7 = (0, core_1.getInput)(constants.POLARIS_REPORTS_SARIF_CREATE_KEY)) === null || _7 === void 0 ? void 0 : _7.trim()) || '';
+exports.POLARIS_REPORTS_SARIF_FILE_PATH = ((_8 = (0, core_1.getInput)(constants.POLARIS_REPORTS_SARIF_FILE_PATH_KEY)) === null || _8 === void 0 ? void 0 : _8.trim()) || '';
+exports.POLARIS_REPORTS_SARIF_SEVERITIES = ((_9 = (0, core_1.getInput)(constants.POLARIS_REPORTS_SARIF_SEVERITIES_KEY)) === null || _9 === void 0 ? void 0 : _9.trim()) || '';
+exports.POLARIS_REPORTS_SARIF_GROUP_SCA_ISSUES = ((_10 = (0, core_1.getInput)(constants.POLARIS_REPORTS_SARIF_GROUP_SCA_ISSUES_KEY)) === null || _10 === void 0 ? void 0 : _10.trim()) || '';
+exports.POLARIS_REPORTS_SARIF_ISSUE_TYPES = ((_11 = (0, core_1.getInput)(constants.POLARIS_REPORTS_SARIF_ISSUE_TYPES_KEY)) === null || _11 === void 0 ? void 0 : _11.trim()) || '';
+exports.POLARIS_UPLOAD_SARIF_REPORT = ((_12 = (0, core_1.getInput)(constants.POLARIS_UPLOAD_SARIF_REPORT_KEY)) === null || _12 === void 0 ? void 0 : _12.trim()) || '';
+exports.POLARIS_WAITFORSCAN = ((_13 = (0, core_1.getInput)(constants.POLARIS_WAITFORSCAN_KEY)) === null || _13 === void 0 ? void 0 : _13.trim()) || '';
+exports.POLARIS_ASSESSMENT_MODE = ((_14 = (0, core_1.getInput)(constants.POLARIS_ASSESSMENT_MODE_KEY)) === null || _14 === void 0 ? void 0 : _14.trim()) || '';
+exports.PROJECT_DIRECTORY = ((_15 = (0, core_1.getInput)(constants.PROJECT_DIRECTORY_KEY)) === null || _15 === void 0 ? void 0 : _15.trim()) || '';
+exports.PROJECT_SOURCE_ARCHIVE = ((_16 = (0, core_1.getInput)(constants.PROJECT_SOURCE_ARCHIVE_KEY)) === null || _16 === void 0 ? void 0 : _16.trim()) || '';
+exports.PROJECT_SOURCE_PRESERVESYMLINKS = ((_17 = (0, core_1.getInput)(constants.PROJECT_SOURCE_PRESERVESYMLINKS_KEY)) === null || _17 === void 0 ? void 0 : _17.trim()) || '';
+exports.PROJECT_SOURCE_EXCLUDES = ((_18 = (0, core_1.getInput)(constants.PROJECT_SOURCE_EXCLUDES_KEY)) === null || _18 === void 0 ? void 0 : _18.trim()) || '';
 // GitHub Issues Parameters for Polaris
-exports.POLARIS_EXTERNALISSUES_CREATE = ((_18 = (0, core_1.getInput)(constants.POLARIS_EXTERNALISSUES_CREATE_KEY)) === null || _18 === void 0 ? void 0 : _18.trim()) || '';
-exports.POLARIS_EXTERNALISSUES_SEVERITIES = ((_19 = (0, core_1.getInput)(constants.POLARIS_EXTERNALISSUES_SEVERITIES_KEY)) === null || _19 === void 0 ? void 0 : _19.trim()) || '';
-exports.POLARIS_EXTERNALISSUES_TYPES = ((_20 = (0, core_1.getInput)(constants.POLARIS_EXTERNALISSUES_TYPES_KEY)) === null || _20 === void 0 ? void 0 : _20.trim()) || '';
-exports.POLARIS_EXTERNALISSUES_GROUPSCAISSUES = ((_21 = (0, core_1.getInput)(constants.POLARIS_EXTERNALISSUES_GROUPSCAISSUES_KEY)) === null || _21 === void 0 ? void 0 : _21.trim()) || '';
-exports.POLARIS_EXTERNALISSUES_MAXCOUNT = ((_22 = (0, core_1.getInput)(constants.POLARIS_EXTERNALISSUES_MAXCOUNT_KEY)) === null || _22 === void 0 ? void 0 : _22.trim()) || '';
+exports.POLARIS_EXTERNALISSUES_CREATE = ((_19 = (0, core_1.getInput)(constants.POLARIS_EXTERNALISSUES_CREATE_KEY)) === null || _19 === void 0 ? void 0 : _19.trim()) || '';
+exports.POLARIS_EXTERNALISSUES_SEVERITIES = ((_20 = (0, core_1.getInput)(constants.POLARIS_EXTERNALISSUES_SEVERITIES_KEY)) === null || _20 === void 0 ? void 0 : _20.trim()) || '';
+exports.POLARIS_EXTERNALISSUES_TYPES = ((_21 = (0, core_1.getInput)(constants.POLARIS_EXTERNALISSUES_TYPES_KEY)) === null || _21 === void 0 ? void 0 : _21.trim()) || '';
+exports.POLARIS_EXTERNALISSUES_GROUPSCAISSUES = ((_22 = (0, core_1.getInput)(constants.POLARIS_EXTERNALISSUES_GROUPSCAISSUES_KEY)) === null || _22 === void 0 ? void 0 : _22.trim()) || '';
+exports.POLARIS_EXTERNALISSUES_MAXCOUNT = ((_23 = (0, core_1.getInput)(constants.POLARIS_EXTERNALISSUES_MAXCOUNT_KEY)) === null || _23 === void 0 ? void 0 : _23.trim()) || '';
 // Polaris Fix PR Parameters
-exports.POLARIS_FIXPR_ENABLED = ((_23 = (0, core_1.getInput)(constants.POLARIS_FIXPR_ENABLED_KEY)) === null || _23 === void 0 ? void 0 : _23.trim()) || '';
-exports.POLARIS_FIXPR_MAXCOUNT = ((_24 = (0, core_1.getInput)(constants.POLARIS_FIXPR_MAXCOUNT_KEY)) === null || _24 === void 0 ? void 0 : _24.trim()) || '';
-exports.POLARIS_FIXPR_UPGRADE_GUIDANCE = ((_25 = (0, core_1.getInput)(constants.POLARIS_FIXPR_UPGRADE_GUIDANCE_KEY)) === null || _25 === void 0 ? void 0 : _25.trim()) || '';
-exports.POLARIS_FIXPR_FILTER_SEVERITIES = ((_26 = (0, core_1.getInput)(constants.POLARIS_FIXPR_FILTER_SEVERITIES_KEY)) === null || _26 === void 0 ? void 0 : _26.trim()) || '';
-exports.POLARIS_FIXPR_FILTER_ISSUETYPES = ((_27 = (0, core_1.getInput)(constants.POLARIS_FIXPR_FILTER_ISSUETYPES_KEY)) === null || _27 === void 0 ? void 0 : _27.trim()) || '';
+exports.POLARIS_FIXPR_ENABLED = ((_24 = (0, core_1.getInput)(constants.POLARIS_FIXPR_ENABLED_KEY)) === null || _24 === void 0 ? void 0 : _24.trim()) || '';
+exports.POLARIS_FIXPR_MAXCOUNT = ((_25 = (0, core_1.getInput)(constants.POLARIS_FIXPR_MAXCOUNT_KEY)) === null || _25 === void 0 ? void 0 : _25.trim()) || '';
+exports.POLARIS_FIXPR_UPGRADE_GUIDANCE = ((_26 = (0, core_1.getInput)(constants.POLARIS_FIXPR_UPGRADE_GUIDANCE_KEY)) === null || _26 === void 0 ? void 0 : _26.trim()) || '';
+exports.POLARIS_FIXPR_FILTER_SEVERITIES = ((_27 = (0, core_1.getInput)(constants.POLARIS_FIXPR_FILTER_SEVERITIES_KEY)) === null || _27 === void 0 ? void 0 : _27.trim()) || '';
+exports.POLARIS_FIXPR_FILTER_ISSUETYPES = ((_28 = (0, core_1.getInput)(constants.POLARIS_FIXPR_FILTER_ISSUETYPES_KEY)) === null || _28 === void 0 ? void 0 : _28.trim()) || '';
 // Coverity related inputs
-exports.COVERITY_URL = ((_28 = (0, core_1.getInput)(constants.COVERITY_URL_KEY)) === null || _28 === void 0 ? void 0 : _28.trim()) || '';
-exports.COVERITY_USER = ((_29 = (0, core_1.getInput)(constants.COVERITY_USER_KEY)) === null || _29 === void 0 ? void 0 : _29.trim()) || '';
-exports.COVERITY_PASSPHRASE = ((_30 = (0, core_1.getInput)(constants.COVERITY_PASSPHRASE_KEY)) === null || _30 === void 0 ? void 0 : _30.trim()) || ((_31 = (0, core_1.getInput)(constants.COVERITY_PASSWORD_KEY)) === null || _31 === void 0 ? void 0 : _31.trim()) || '';
-exports.COVERITY_PROJECT_NAME = ((_32 = (0, core_1.getInput)(constants.COVERITY_PROJECT_NAME_KEY)) === null || _32 === void 0 ? void 0 : _32.trim()) || '';
-exports.COVERITY_STREAM_NAME = ((_33 = (0, core_1.getInput)(constants.COVERITY_STREAM_NAME_KEY)) === null || _33 === void 0 ? void 0 : _33.trim()) || '';
-exports.COVERITY_INSTALL_DIRECTORY = ((_34 = (0, core_1.getInput)(constants.COVERITY_INSTALL_DIRECTORY_KEY)) === null || _34 === void 0 ? void 0 : _34.trim()) || '';
-exports.COVERITY_POLICY_VIEW = ((_35 = (0, core_1.getInput)(constants.COVERITY_POLICY_VIEW_KEY)) === null || _35 === void 0 ? void 0 : _35.trim()) || '';
-exports.COVERITY_PRCOMMENT_ENABLED = ((_36 = (0, core_1.getInput)(constants.COVERITY_AUTOMATION_PRCOMMENT_KEY)) === null || _36 === void 0 ? void 0 : _36.trim()) || ((_37 = (0, core_1.getInput)(constants.COVERITY_PRCOMMENT_ENABLED_KEY)) === null || _37 === void 0 ? void 0 : _37.trim()) || '';
-exports.COVERITY_PRCOMMENT_IMPACTS = ((_38 = (0, core_1.getInput)(constants.COVERITY_PRCOMMENT_IMPACTS_KEY)) === null || _38 === void 0 ? void 0 : _38.trim()) || '';
-exports.COVERITY_LOCAL = ((_39 = (0, core_1.getInput)(constants.COVERITY_LOCAL_KEY)) === null || _39 === void 0 ? void 0 : _39.trim()) === 'true' || false;
-exports.COVERITY_VERSION = ((_40 = (0, core_1.getInput)(constants.COVERITY_VERSION_KEY)) === null || _40 === void 0 ? void 0 : _40.trim()) || '';
-exports.COVERITY_WAITFORSCAN = ((_41 = (0, core_1.getInput)(constants.COVERITY_WAITFORSCAN_KEY)) === null || _41 === void 0 ? void 0 : _41.trim()) || '';
-exports.COVERITY_BUILD_COMMAND = ((_42 = (0, core_1.getInput)(constants.COVERITY_BUILD_COMMAND_KEY)) === null || _42 === void 0 ? void 0 : _42.trim()) || '';
-exports.COVERITY_CLEAN_COMMAND = ((_43 = (0, core_1.getInput)(constants.COVERITY_CLEAN_COMMAND_KEY)) === null || _43 === void 0 ? void 0 : _43.trim()) || '';
-exports.COVERITY_CONFIG_PATH = ((_44 = (0, core_1.getInput)(constants.COVERITY_CONFIG_PATH_KEY)) === null || _44 === void 0 ? void 0 : _44.trim()) || '';
-exports.COVERITY_ARGS = ((_45 = (0, core_1.getInput)(constants.COVERITY_ARGS_KEY)) === null || _45 === void 0 ? void 0 : _45.trim()) || '';
+exports.COVERITY_URL = ((_29 = (0, core_1.getInput)(constants.COVERITY_URL_KEY)) === null || _29 === void 0 ? void 0 : _29.trim()) || '';
+exports.COVERITY_USER = ((_30 = (0, core_1.getInput)(constants.COVERITY_USER_KEY)) === null || _30 === void 0 ? void 0 : _30.trim()) || '';
+exports.COVERITY_PASSPHRASE = ((_31 = (0, core_1.getInput)(constants.COVERITY_PASSPHRASE_KEY)) === null || _31 === void 0 ? void 0 : _31.trim()) || ((_32 = (0, core_1.getInput)(constants.COVERITY_PASSWORD_KEY)) === null || _32 === void 0 ? void 0 : _32.trim()) || '';
+exports.COVERITY_PROJECT_NAME = ((_33 = (0, core_1.getInput)(constants.COVERITY_PROJECT_NAME_KEY)) === null || _33 === void 0 ? void 0 : _33.trim()) || '';
+exports.COVERITY_STREAM_NAME = ((_34 = (0, core_1.getInput)(constants.COVERITY_STREAM_NAME_KEY)) === null || _34 === void 0 ? void 0 : _34.trim()) || '';
+exports.COVERITY_INSTALL_DIRECTORY = ((_35 = (0, core_1.getInput)(constants.COVERITY_INSTALL_DIRECTORY_KEY)) === null || _35 === void 0 ? void 0 : _35.trim()) || '';
+exports.COVERITY_POLICY_VIEW = ((_36 = (0, core_1.getInput)(constants.COVERITY_POLICY_VIEW_KEY)) === null || _36 === void 0 ? void 0 : _36.trim()) || '';
+exports.COVERITY_PRCOMMENT_ENABLED = ((_37 = (0, core_1.getInput)(constants.COVERITY_AUTOMATION_PRCOMMENT_KEY)) === null || _37 === void 0 ? void 0 : _37.trim()) || ((_38 = (0, core_1.getInput)(constants.COVERITY_PRCOMMENT_ENABLED_KEY)) === null || _38 === void 0 ? void 0 : _38.trim()) || '';
+exports.COVERITY_PRCOMMENT_IMPACTS = ((_39 = (0, core_1.getInput)(constants.COVERITY_PRCOMMENT_IMPACTS_KEY)) === null || _39 === void 0 ? void 0 : _39.trim()) || '';
+exports.COVERITY_LOCAL = ((_40 = (0, core_1.getInput)(constants.COVERITY_LOCAL_KEY)) === null || _40 === void 0 ? void 0 : _40.trim()) === 'true' || false;
+exports.COVERITY_VERSION = ((_41 = (0, core_1.getInput)(constants.COVERITY_VERSION_KEY)) === null || _41 === void 0 ? void 0 : _41.trim()) || '';
+exports.COVERITY_WAITFORSCAN = ((_42 = (0, core_1.getInput)(constants.COVERITY_WAITFORSCAN_KEY)) === null || _42 === void 0 ? void 0 : _42.trim()) || '';
+exports.COVERITY_BUILD_COMMAND = ((_43 = (0, core_1.getInput)(constants.COVERITY_BUILD_COMMAND_KEY)) === null || _43 === void 0 ? void 0 : _43.trim()) || '';
+exports.COVERITY_CLEAN_COMMAND = ((_44 = (0, core_1.getInput)(constants.COVERITY_CLEAN_COMMAND_KEY)) === null || _44 === void 0 ? void 0 : _44.trim()) || '';
+exports.COVERITY_CONFIG_PATH = ((_45 = (0, core_1.getInput)(constants.COVERITY_CONFIG_PATH_KEY)) === null || _45 === void 0 ? void 0 : _45.trim()) || '';
+exports.COVERITY_ARGS = ((_46 = (0, core_1.getInput)(constants.COVERITY_ARGS_KEY)) === null || _46 === void 0 ? void 0 : _46.trim()) || '';
 // Blackduck related inputs
-exports.BLACKDUCKSCA_URL = ((_46 = (0, core_1.getInput)(constants.BLACKDUCKSCA_URL_KEY)) === null || _46 === void 0 ? void 0 : _46.trim()) || '';
-exports.BLACKDUCKSCA_TOKEN = ((_47 = (0, core_1.getInput)(constants.BLACKDUCKSCA_TOKEN_KEY)) === null || _47 === void 0 ? void 0 : _47.trim()) || '';
-exports.DETECT_INSTALL_DIRECTORY = ((_48 = (0, core_1.getInput)(constants.DETECT_INSTALL_DIRECTORY_KEY)) === null || _48 === void 0 ? void 0 : _48.trim()) || '';
-exports.BLACKDUCKSCA_SCAN_FULL = ((_49 = (0, core_1.getInput)(constants.BLACKDUCKSCA_SCAN_FULL_KEY)) === null || _49 === void 0 ? void 0 : _49.trim()) || '';
-exports.BLACKDUCKSCA_SCAN_FAILURE_SEVERITIES = ((_50 = (0, core_1.getInput)(constants.BLACKDUCKSCA_SCAN_FAILURE_SEVERITIES_KEY)) === null || _50 === void 0 ? void 0 : _50.trim()) || '';
-exports.BLACKDUCKSCA_FIXPR_ENABLED = ((_51 = (0, core_1.getInput)(constants.BLACKDUCKSCA_FIXPR_ENABLED_KEY)) === null || _51 === void 0 ? void 0 : _51.trim()) || '';
-exports.BLACKDUCKSCA_PRCOMMENT_ENABLED = ((_52 = (0, core_1.getInput)(constants.BLACKDUCKSCA_PRCOMMENT_ENABLED_KEY)) === null || _52 === void 0 ? void 0 : _52.trim()) || '';
-exports.BLACKDUCKSCA_FIXPR_MAX_COUNT = ((_53 = (0, core_1.getInput)(constants.BLACKDUCKSCA_FIXPR_MAX_COUNT_KEY)) === null || _53 === void 0 ? void 0 : _53.trim()) || '';
-exports.BLACKDUCKSCA_FIXPR_CREATE_SINGLE_PR = ((_54 = (0, core_1.getInput)(constants.BLACKDUCKSCA_FIXPR_CREATE_SINGLE_PR_KEY)) === null || _54 === void 0 ? void 0 : _54.trim()) || '';
-exports.BLACKDUCKSCA_FIXPR_FILTER_SEVERITIES = ((_55 = (0, core_1.getInput)(constants.BLACKDUCKSCA_FIXPR_FILTER_SEVERITIES_KEY)) === null || _55 === void 0 ? void 0 : _55.trim()) || '';
-exports.BLACKDUCKSCA_FIXPR_UPGRADE_GUIDANCE = ((_56 = (0, core_1.getInput)(constants.BLACKDUCKSCA_FIXPR_UPGRADE_GUIDANCE_KEY)) === null || _56 === void 0 ? void 0 : _56.trim()) || '';
-exports.BLACKDUCKSCA_REPORTS_SARIF_CREATE = ((_57 = (0, core_1.getInput)(constants.BLACKDUCKSCA_REPORTS_SARIF_CREATE_KEY)) === null || _57 === void 0 ? void 0 : _57.trim()) || '';
-exports.BLACKDUCKSCA_REPORTS_SARIF_FILE_PATH = ((_58 = (0, core_1.getInput)(constants.BLACKDUCKSCA_REPORTS_SARIF_FILE_PATH_KEY)) === null || _58 === void 0 ? void 0 : _58.trim()) || '';
-exports.BLACKDUCKSCA_REPORTS_SARIF_SEVERITIES = ((_59 = (0, core_1.getInput)(constants.BLACKDUCKSCA_REPORTS_SARIF_SEVERITIES_KEY)) === null || _59 === void 0 ? void 0 : _59.trim()) || '';
-exports.BLACKDUCKSCA_REPORTS_SARIF_GROUP_SCA_ISSUES = ((_60 = (0, core_1.getInput)(constants.BLACKDUCKSCA_REPORTS_SARIF_GROUP_SCA_ISSUES_KEY)) === null || _60 === void 0 ? void 0 : _60.trim()) || '';
-exports.BLACKDUCK_UPLOAD_SARIF_REPORT = ((_61 = (0, core_1.getInput)(constants.BLACKDUCKSCA_UPLOAD_SARIF_REPORT_KEY)) === null || _61 === void 0 ? void 0 : _61.trim()) || '';
-exports.BLACKDUCKSCA_WAITFORSCAN = ((_62 = (0, core_1.getInput)(constants.BLACKDUCKSCA_WAITFORSCAN_KEY)) === null || _62 === void 0 ? void 0 : _62.trim()) || '';
+exports.BLACKDUCKSCA_URL = ((_47 = (0, core_1.getInput)(constants.BLACKDUCKSCA_URL_KEY)) === null || _47 === void 0 ? void 0 : _47.trim()) || '';
+exports.BLACKDUCKSCA_TOKEN = ((_48 = (0, core_1.getInput)(constants.BLACKDUCKSCA_TOKEN_KEY)) === null || _48 === void 0 ? void 0 : _48.trim()) || '';
+exports.DETECT_INSTALL_DIRECTORY = ((_49 = (0, core_1.getInput)(constants.DETECT_INSTALL_DIRECTORY_KEY)) === null || _49 === void 0 ? void 0 : _49.trim()) || '';
+exports.BLACKDUCKSCA_SCAN_FULL = ((_50 = (0, core_1.getInput)(constants.BLACKDUCKSCA_SCAN_FULL_KEY)) === null || _50 === void 0 ? void 0 : _50.trim()) || '';
+exports.BLACKDUCKSCA_SCAN_FAILURE_SEVERITIES = ((_51 = (0, core_1.getInput)(constants.BLACKDUCKSCA_SCAN_FAILURE_SEVERITIES_KEY)) === null || _51 === void 0 ? void 0 : _51.trim()) || '';
+exports.BLACKDUCKSCA_FIXPR_ENABLED = ((_52 = (0, core_1.getInput)(constants.BLACKDUCKSCA_FIXPR_ENABLED_KEY)) === null || _52 === void 0 ? void 0 : _52.trim()) || '';
+exports.BLACKDUCKSCA_PRCOMMENT_ENABLED = ((_53 = (0, core_1.getInput)(constants.BLACKDUCKSCA_PRCOMMENT_ENABLED_KEY)) === null || _53 === void 0 ? void 0 : _53.trim()) || '';
+exports.BLACKDUCKSCA_FIXPR_MAX_COUNT = ((_54 = (0, core_1.getInput)(constants.BLACKDUCKSCA_FIXPR_MAX_COUNT_KEY)) === null || _54 === void 0 ? void 0 : _54.trim()) || '';
+exports.BLACKDUCKSCA_FIXPR_CREATE_SINGLE_PR = ((_55 = (0, core_1.getInput)(constants.BLACKDUCKSCA_FIXPR_CREATE_SINGLE_PR_KEY)) === null || _55 === void 0 ? void 0 : _55.trim()) || '';
+exports.BLACKDUCKSCA_FIXPR_FILTER_SEVERITIES = ((_56 = (0, core_1.getInput)(constants.BLACKDUCKSCA_FIXPR_FILTER_SEVERITIES_KEY)) === null || _56 === void 0 ? void 0 : _56.trim()) || '';
+exports.BLACKDUCKSCA_FIXPR_UPGRADE_GUIDANCE = ((_57 = (0, core_1.getInput)(constants.BLACKDUCKSCA_FIXPR_UPGRADE_GUIDANCE_KEY)) === null || _57 === void 0 ? void 0 : _57.trim()) || '';
+exports.BLACKDUCKSCA_REPORTS_SARIF_CREATE = ((_58 = (0, core_1.getInput)(constants.BLACKDUCKSCA_REPORTS_SARIF_CREATE_KEY)) === null || _58 === void 0 ? void 0 : _58.trim()) || '';
+exports.BLACKDUCKSCA_REPORTS_SARIF_FILE_PATH = ((_59 = (0, core_1.getInput)(constants.BLACKDUCKSCA_REPORTS_SARIF_FILE_PATH_KEY)) === null || _59 === void 0 ? void 0 : _59.trim()) || '';
+exports.BLACKDUCKSCA_REPORTS_SARIF_SEVERITIES = ((_60 = (0, core_1.getInput)(constants.BLACKDUCKSCA_REPORTS_SARIF_SEVERITIES_KEY)) === null || _60 === void 0 ? void 0 : _60.trim()) || '';
+exports.BLACKDUCKSCA_REPORTS_SARIF_GROUP_SCA_ISSUES = ((_61 = (0, core_1.getInput)(constants.BLACKDUCKSCA_REPORTS_SARIF_GROUP_SCA_ISSUES_KEY)) === null || _61 === void 0 ? void 0 : _61.trim()) || '';
+exports.BLACKDUCK_UPLOAD_SARIF_REPORT = ((_62 = (0, core_1.getInput)(constants.BLACKDUCKSCA_UPLOAD_SARIF_REPORT_KEY)) === null || _62 === void 0 ? void 0 : _62.trim()) || '';
+exports.BLACKDUCKSCA_WAITFORSCAN = ((_63 = (0, core_1.getInput)(constants.BLACKDUCKSCA_WAITFORSCAN_KEY)) === null || _63 === void 0 ? void 0 : _63.trim()) || '';
 // GitHub Issues Parameters for Polaris
-exports.BLACKDUCKSCA_EXTERNALISSUES_CREATE = ((_63 = (0, core_1.getInput)(constants.BLACKDUCKSCA_EXTERNALISSUES_CREATE_KEY)) === null || _63 === void 0 ? void 0 : _63.trim()) || '';
-exports.BLACKDUCKSCA_EXTERNALISSUES_SEVERITIES = ((_64 = (0, core_1.getInput)(constants.BLACKDUCKSCA_EXTERNALISSUES_SEVERITIES_KEY)) === null || _64 === void 0 ? void 0 : _64.trim()) || '';
-exports.BLACKDUCKSCA_EXTERNALISSUES_GROUPSCAISSUES = ((_65 = (0, core_1.getInput)(constants.BLACKDUCKSCA_EXTERNALISSUES_GROUPSCAISSUES_KEY)) === null || _65 === void 0 ? void 0 : _65.trim()) || '';
-exports.BLACKDUCKSCA_EXTERNALISSUES_MAXCOUNT = ((_66 = (0, core_1.getInput)(constants.BLACKDUCKSCA_EXTERNALISSUES_MAXCOUNT_KEY)) === null || _66 === void 0 ? void 0 : _66.trim()) || '';
-exports.DETECT_SEARCH_DEPTH = ((_67 = (0, core_1.getInput)(constants.DETECT_SEARCH_DEPTH_KEY)) === null || _67 === void 0 ? void 0 : _67.trim()) || '';
-exports.DETECT_CONFIG_PATH = ((_68 = (0, core_1.getInput)(constants.DETECT_CONFIG_PATH_KEY)) === null || _68 === void 0 ? void 0 : _68.trim()) || '';
-exports.DETECT_ARGS = ((_69 = (0, core_1.getInput)(constants.DETECT_ARGS_KEY)) === null || _69 === void 0 ? void 0 : _69.trim()) || '';
-exports.BLACKDUCKSCA_POLICY_BADGES_CREATE = ((_70 = (0, core_1.getInput)(constants.BLACKDUCKSCA_POLICY_BADGES_CREATE_KEY)) === null || _70 === void 0 ? void 0 : _70.trim()) || '';
-exports.BLACKDUCKSCA_POLICY_BADGES_MAX_COUNT = ((_71 = (0, core_1.getInput)(constants.BLACKDUCKSCA_POLICY_BADGES_MAX_COUNT_KEY)) === null || _71 === void 0 ? void 0 : _71.trim()) || '';
-exports.GITHUB_TOKEN = ((_72 = (0, core_1.getInput)(constants.GITHUB_TOKEN_KEY)) === null || _72 === void 0 ? void 0 : _72.trim()) || '';
-exports.INCLUDE_DIAGNOSTICS = ((_73 = (0, core_1.getInput)(constants.INCLUDE_DIAGNOSTICS_KEY)) === null || _73 === void 0 ? void 0 : _73.trim()) || '';
-exports.DIAGNOSTICS_RETENTION_DAYS = ((_74 = (0, core_1.getInput)(constants.DIAGNOSTICS_RETENTION_DAYS_KEY)) === null || _74 === void 0 ? void 0 : _74.trim()) || '';
-exports.POLARIS_POLICY_BADGES_CREATE = ((_75 = (0, core_1.getInput)(constants.POLARIS_POLICY_BADGES_CREATE_KEY)) === null || _75 === void 0 ? void 0 : _75.trim()) || '';
-exports.POLARIS_POLICY_BADGES_MAX_COUNT = ((_76 = (0, core_1.getInput)(constants.POLARIS_POLICY_BADGES_MAX_COUNT_KEY)) === null || _76 === void 0 ? void 0 : _76.trim()) || '';
-exports.NETWORK_SSL_CERT_FILE = ((_77 = (0, core_1.getInput)(constants.NETWORK_SSL_CERT_FILE_KEY)) === null || _77 === void 0 ? void 0 : _77.trim()) || '';
-exports.NETWORK_SSL_TRUST_ALL = ((_78 = (0, core_1.getInput)(constants.NETWORK_SSL_TRUST_ALL_KEY)) === null || _78 === void 0 ? void 0 : _78.trim()) || false;
-exports.RETURN_STATUS = ((_79 = (0, core_1.getInput)(constants.RETURN_STATUS_KEY)) === null || _79 === void 0 ? void 0 : _79.trim()) || true;
-exports.MARK_BUILD_STATUS = ((_80 = (0, core_1.getInput)(constants.MARK_BUILD_STATUS_KEY)) === null || _80 === void 0 ? void 0 : _80.trim()) || constants.MARK_BUILD_STATUS_DEFAULT;
+exports.BLACKDUCKSCA_EXTERNALISSUES_CREATE = ((_64 = (0, core_1.getInput)(constants.BLACKDUCKSCA_EXTERNALISSUES_CREATE_KEY)) === null || _64 === void 0 ? void 0 : _64.trim()) || '';
+exports.BLACKDUCKSCA_EXTERNALISSUES_SEVERITIES = ((_65 = (0, core_1.getInput)(constants.BLACKDUCKSCA_EXTERNALISSUES_SEVERITIES_KEY)) === null || _65 === void 0 ? void 0 : _65.trim()) || '';
+exports.BLACKDUCKSCA_EXTERNALISSUES_GROUPSCAISSUES = ((_66 = (0, core_1.getInput)(constants.BLACKDUCKSCA_EXTERNALISSUES_GROUPSCAISSUES_KEY)) === null || _66 === void 0 ? void 0 : _66.trim()) || '';
+exports.BLACKDUCKSCA_EXTERNALISSUES_MAXCOUNT = ((_67 = (0, core_1.getInput)(constants.BLACKDUCKSCA_EXTERNALISSUES_MAXCOUNT_KEY)) === null || _67 === void 0 ? void 0 : _67.trim()) || '';
+exports.DETECT_SEARCH_DEPTH = ((_68 = (0, core_1.getInput)(constants.DETECT_SEARCH_DEPTH_KEY)) === null || _68 === void 0 ? void 0 : _68.trim()) || '';
+exports.DETECT_CONFIG_PATH = ((_69 = (0, core_1.getInput)(constants.DETECT_CONFIG_PATH_KEY)) === null || _69 === void 0 ? void 0 : _69.trim()) || '';
+exports.DETECT_ARGS = ((_70 = (0, core_1.getInput)(constants.DETECT_ARGS_KEY)) === null || _70 === void 0 ? void 0 : _70.trim()) || '';
+exports.BLACKDUCKSCA_POLICY_BADGES_CREATE = ((_71 = (0, core_1.getInput)(constants.BLACKDUCKSCA_POLICY_BADGES_CREATE_KEY)) === null || _71 === void 0 ? void 0 : _71.trim()) || '';
+exports.BLACKDUCKSCA_POLICY_BADGES_MAX_COUNT = ((_72 = (0, core_1.getInput)(constants.BLACKDUCKSCA_POLICY_BADGES_MAX_COUNT_KEY)) === null || _72 === void 0 ? void 0 : _72.trim()) || '';
+exports.GITHUB_TOKEN = ((_73 = (0, core_1.getInput)(constants.GITHUB_TOKEN_KEY)) === null || _73 === void 0 ? void 0 : _73.trim()) || '';
+exports.INCLUDE_DIAGNOSTICS = ((_74 = (0, core_1.getInput)(constants.INCLUDE_DIAGNOSTICS_KEY)) === null || _74 === void 0 ? void 0 : _74.trim()) || '';
+exports.DIAGNOSTICS_RETENTION_DAYS = ((_75 = (0, core_1.getInput)(constants.DIAGNOSTICS_RETENTION_DAYS_KEY)) === null || _75 === void 0 ? void 0 : _75.trim()) || '';
+exports.POLARIS_POLICY_BADGES_CREATE = ((_76 = (0, core_1.getInput)(constants.POLARIS_POLICY_BADGES_CREATE_KEY)) === null || _76 === void 0 ? void 0 : _76.trim()) || '';
+exports.POLARIS_POLICY_BADGES_MAX_COUNT = ((_77 = (0, core_1.getInput)(constants.POLARIS_POLICY_BADGES_MAX_COUNT_KEY)) === null || _77 === void 0 ? void 0 : _77.trim()) || '';
+exports.NETWORK_SSL_CERT_FILE = ((_78 = (0, core_1.getInput)(constants.NETWORK_SSL_CERT_FILE_KEY)) === null || _78 === void 0 ? void 0 : _78.trim()) || '';
+exports.NETWORK_SSL_TRUST_ALL = ((_79 = (0, core_1.getInput)(constants.NETWORK_SSL_TRUST_ALL_KEY)) === null || _79 === void 0 ? void 0 : _79.trim()) || false;
+exports.RETURN_STATUS = ((_80 = (0, core_1.getInput)(constants.RETURN_STATUS_KEY)) === null || _80 === void 0 ? void 0 : _80.trim()) || true;
+exports.MARK_BUILD_STATUS = ((_81 = (0, core_1.getInput)(constants.MARK_BUILD_STATUS_KEY)) === null || _81 === void 0 ? void 0 : _81.trim()) || constants.MARK_BUILD_STATUS_DEFAULT;
 
 
 /***/ }),
@@ -3331,6 +3679,8 @@ var __importStar = (this && this.__importStar) || function (mod) {
 Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.validateCoverityInstallDirectoryParam = validateCoverityInstallDirectoryParam;
 exports.validateBlackduckFailureSeverities = validateBlackduckFailureSeverities;
+exports.validateFedRAMPMode = validateFedRAMPMode;
+exports.validateFedRAMPCommand = validateFedRAMPCommand;
 exports.validateScanTypes = validateScanTypes;
 exports.validatePolarisInputs = validatePolarisInputs;
 exports.validateCoverityInputs = validateCoverityInputs;
@@ -3341,6 +3691,7 @@ exports.isNullOrEmpty = isNullOrEmpty;
 exports.isNullOrEmptyValue = isNullOrEmptyValue;
 exports.validateBridgeUrl = validateBridgeUrl;
 const fs = __importStar(__nccwpck_require__(79896));
+const os = __importStar(__nccwpck_require__(70857));
 const core_1 = __nccwpck_require__(37484);
 const constants = __importStar(__nccwpck_require__(95698));
 const inputs = __importStar(__nccwpck_require__(77278));
@@ -3361,6 +3712,51 @@ function validateBlackduckFailureSeverities(severities) {
         return false;
     }
     return true;
+}
+function validateFedRAMPMode() {
+    const errors = [];
+    if (inputs.FEDRAMP_MODE.toLowerCase() !== 'true') {
+        return errors;
+    }
+    // No macOS Intel support for the FIPS Bridge CLI
+    if (process.platform === constants.MAC_PLATFORM_NAME && os.arch() !== 'arm64') {
+        errors.push(constants.FEDRAMP_MAC_INTEL_UNSUPPORTED_ERROR);
+    }
+    // Custom Bridge CLI download URL (optional): must be https, on an approved host, and the .zip file name must contain "fips"
+    const bridgeUrl = inputs.BRIDGE_CLI_DOWNLOAD_URL;
+    if (bridgeUrl && !isFedRAMPBridgeUrlValid(bridgeUrl)) {
+        errors.push(constants.FEDRAMP_BRIDGE_URL_INVALID_ERROR.replace('{0}', constants.FEDRAMP_ALLOWED_BRIDGE_DOMAINS.join(', ')));
+    }
+    return errors;
+}
+// Hostname-only match (exact or subdomain), https required, file name must match the FIPS regex; never logs the URL
+function isFedRAMPBridgeUrlValid(url) {
+    try {
+        const parsed = new URL(url);
+        const hostname = parsed.hostname.toLowerCase();
+        const hostAllowed = constants.FEDRAMP_ALLOWED_BRIDGE_DOMAINS.some(domain => hostname === domain || hostname.endsWith(`.${domain}`));
+        if (parsed.protocol !== 'https:' || !hostAllowed) {
+            return false;
+        }
+        const fileName = decodeURIComponent(parsed.pathname.split('/').pop() || '');
+        return constants.FEDRAMP_BRIDGE_ZIP_FIPS_FILE_NAME_REGEX.test(fileName);
+    }
+    catch (_a) {
+        return false;
+    }
+}
+// In FedRAMP mode the Bridge command may only contain non-secret flags; tokens must go via the input JSON file
+function validateFedRAMPCommand(command) {
+    const errors = [];
+    if (inputs.FEDRAMP_MODE.toLowerCase() !== 'true') {
+        return errors;
+    }
+    const flags = command.match(/(?:^|\s)--[A-Za-z0-9_-]+/g) || [];
+    const hasDisallowedFlag = flags.some(flag => !constants.FEDRAMP_ALLOWED_COMMAND_FLAGS.includes(flag.trim()));
+    if (hasDisallowedFlag) {
+        errors.push(constants.FEDRAMP_TOKEN_ARGUMENT_ERROR);
+    }
+    return errors;
 }
 function validateScanTypes() {
     const paramsMap = new Map();
@@ -3522,9 +3918,18 @@ function run() {
         let productInputFileName = '';
         let productInputFilPath = '';
         try {
+            // FedRAMP fail-fast validation before anything else runs
+            const fedRampErrors = (0, validators_1.validateFedRAMPMode)();
+            if (fedRampErrors.length > 0) {
+                return Promise.reject(new Error(fedRampErrors.join(',')));
+            }
             const sb = new bridge_cli_1.Bridge();
             // Prepare bridge command
             formattedCommand = yield sb.prepareCommand(tempDir);
+            const commandErrors = (0, validators_1.validateFedRAMPCommand)(formattedCommand);
+            if (commandErrors.length > 0) {
+                return Promise.reject(new Error(commandErrors.join(',')));
+            }
             // Download bridge
             if (!inputs.ENABLE_NETWORK_AIR_GAP) {
                 yield sb.downloadBridge(tempDir);
@@ -3534,7 +3939,15 @@ function run() {
                 yield sb.validateBridgePath();
             }
             // Get Bridge version from bridge Path
+            // FedRAMP: never execute a local, cached or downloaded Bridge CLI unless it is the FIPS bundle
+            yield sb.verifyFipsBridge();
+            // FedRAMP CHECK 2: verify all Bridge CLI files against the manifest
+            yield sb.verifyBundleIntegrity();
             bridgeVersion = getBridgeVersion(sb.bridgePath);
+            // FedRAMP: an unknown version must not silently select default SARIF paths or skip source upload validation
+            if ((0, utility_1.parseToBoolean)(inputs.FEDRAMP_MODE) && (0, validators_1.isNullOrEmptyValue)(bridgeVersion)) {
+                return Promise.reject(new Error(constants.FEDRAMP_BRIDGE_VERSION_NOT_FOUND_ERROR));
+            }
             util.validateSourceUploadValue(bridgeVersion);
             //Extract input.json file and update sarif default file path based on bridge version
             productInputFilPath = util.extractInputJsonFilename(formattedCommand);
@@ -3544,6 +3957,8 @@ function run() {
             util.updateSarifFilePaths(productInputFileName, bridgeVersion, productInputFilPath);
             // Based on bridge version update Coverity configuration for backward compatibility
             util.updateCoverityConfigForBridgeVersion(productInputFileName, bridgeVersion, productInputFilPath);
+            // FedRAMP CHECK 3: re-verify the binary immediately before execution
+            yield sb.verifyBinaryIntegrity();
             // Execute bridge command
             exitCode = yield sb.executeBridgeCommand(formattedCommand, (0, config_1.getGitHubWorkspaceDir)());
             if (exitCode === 0) {
@@ -3657,7 +4072,8 @@ function getBridgeVersion(bridgePath) {
     try {
         const versionFilePath = (0, path_1.join)(bridgePath, 'versions.txt');
         const content = (0, fs_1.readFileSync)(versionFilePath, 'utf-8');
-        const match = content.match(/bridge-cli-bundle:\s*([0-9.]+[a-zA-Z0-9]*)/);
+        const bundleName = (0, utility_1.parseToBoolean)(inputs.FEDRAMP_MODE) ? constants.BRIDGE_CLI_FIPS_BUNDLE_NAME : constants.BRIDGE_CLI_BUNDLE_NAME;
+        const match = content.match(new RegExp(`${bundleName}:\\s*([0-9.]+[a-zA-Z0-9]*)`));
         if (match && match[1]) {
             return match[1];
         }
