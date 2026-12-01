@@ -10,7 +10,7 @@ import {getSharedHttpClient} from '../utility'
 
 export const GitHubClientServiceFactory = {
   DEFAULT_VERSION: '3.22',
-  // V1 will have all currently supported versions
+  // V1 lists the versions verified with this plugin; other versions are not blocked
   // {V2, V3 ... Vn} will have breaking changes
   SUPPORTED_VERSIONS_V1: ['3.18', '3.21', '3.22'],
   // Add new version here
