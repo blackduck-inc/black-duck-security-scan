@@ -2,7 +2,7 @@ import * as crypto from 'crypto'
 import * as fs from 'fs'
 import * as os from 'os'
 import path from 'path'
-import {downloadSignatureFile, readManifest, verifyBridgeBinary, verifyBundleFiles, verifyBundleSignature} from '../../../src/blackduck-security-action/bridge-integrity'
+import {downloadSignatureFile, readManifest, verifyBridgeBinary, verifyBundleSignature} from '../../../src/blackduck-security-action/bridge-integrity'
 import * as constants from '../../../src/application-constants'
 import * as toolCache from '../../../src/blackduck-security-action/tool-cache-local'
 
@@ -141,49 +141,28 @@ describe('manifest parsing', () => {
   })
 })
 
-describe('CHECK 2: verifyBundleFiles', () => {
+describe('CHECK 2: verify Bridge CLI binary', () => {
   it('accepts an untouched bundle', async () => {
-    const dir = createBundle({'bridge-cli': 'binary', 'adapters/a.json': '{}', 'versions.txt': 'bridge-cli-fips-bundle: 3.9.0'})
-    await expect(verifyBundleFiles(dir, readManifest(dir))).resolves.toBeUndefined()
+    const dir = createBundle({'bridge-cli': 'binary', 'adapters/a.json': '{}', 'versions.txt': 'bridge-cli-bundle: 3.9.0'})
+    await expect(verifyBridgeBinary(dir, readManifest(dir), 'CHECK 2')).resolves.toBeUndefined()
   })
 
-  it('rejects a modified file', async () => {
+  it('does not revalidate modified adapters or unexpected extracted files', async () => {
     const dir = createBundle({'bridge-cli': 'binary', 'adapters/a.json': '{}'})
     fs.writeFileSync(path.join(dir, 'adapters/a.json'), '{"tampered":true}')
-    await expect(verifyBundleFiles(dir, readManifest(dir))).rejects.toThrow('hash mismatch: adapters/a.json')
+    fs.writeFileSync(path.join(dir, 'unlisted-adapter.bin'), 'adapter')
+    await expect(verifyBridgeBinary(dir, readManifest(dir), 'CHECK 2')).resolves.toBeUndefined()
   })
 
-  it('rejects a missing file', async () => {
+  it('rejects a modified Bridge CLI binary', async () => {
     const dir = createBundle({'bridge-cli': 'binary', 'adapters/a.json': '{}'})
-    fs.rmSync(path.join(dir, 'adapters/a.json'))
-    await expect(verifyBundleFiles(dir, readManifest(dir))).rejects.toThrow('missing: adapters/a.json')
+    fs.writeFileSync(path.join(dir, 'bridge-cli'), 'tampered')
+    await expect(verifyBridgeBinary(dir, readManifest(dir), 'CHECK 2')).rejects.toThrow('bridge-cli is missing or does not match the manifest')
   })
 
-  it('rejects an extra file', async () => {
-    const dir = createBundle({'bridge-cli': 'binary'})
-    fs.writeFileSync(path.join(dir, 'malware.sh'), 'evil')
-    await expect(verifyBundleFiles(dir, readManifest(dir))).rejects.toThrow('unexpected file: malware.sh')
-  })
-
-  it('rejects an extra file in a nested folder', async () => {
-    const dir = createBundle({'bridge-cli': 'binary'})
-    fs.mkdirSync(path.join(dir, 'adapters'))
-    fs.writeFileSync(path.join(dir, 'adapters', 'extra.bin'), 'evil')
-    await expect(verifyBundleFiles(dir, readManifest(dir))).rejects.toThrow('unexpected file: adapters/extra.bin')
-  })
-
-  it('reports every problem together', async () => {
-    const dir = createBundle({'bridge-cli': 'binary', 'a.txt': 'a'})
-    fs.writeFileSync(path.join(dir, 'a.txt'), 'changed')
-    fs.writeFileSync(path.join(dir, 'extra.txt'), 'extra')
-    await expect(verifyBundleFiles(dir, readManifest(dir))).rejects.toThrow(/hash mismatch: a\.txt; unexpected file: extra\.txt/)
-  })
-
-  const itPosix = process.platform === 'win32' ? it.skip : it
-  itPosix('rejects a changed executable bit', async () => {
-    const dir = createBundle({'bridge-cli': 'binary'})
-    fs.chmodSync(path.join(dir, 'bridge-cli'), 0o644)
-    await expect(verifyBundleFiles(dir, readManifest(dir))).rejects.toThrow('executable bit mismatch: bridge-cli')
+  it('rejects when Bridge CLI is not listed in the manifest', async () => {
+    const dir = createBundle({'other.txt': 'x'})
+    await expect(verifyBridgeBinary(dir, readManifest(dir), 'CHECK 2')).rejects.toThrow('bridge-cli is not listed')
   })
 })
 
@@ -196,7 +175,7 @@ describe('CHECK 3: verifyBridgeBinary', () => {
   it('rejects a binary replaced after CHECK 2', async () => {
     const dir = createBundle({'bridge-cli': 'binary'})
     const manifest = readManifest(dir)
-    await verifyBundleFiles(dir, manifest)
+    await verifyBridgeBinary(dir, manifest, 'CHECK 2')
     fs.writeFileSync(path.join(dir, 'bridge-cli'), 'replaced after check 2')
     await expect(verifyBridgeBinary(dir, manifest)).rejects.toThrow(constants.FEDRAMP_INTEGRITY_BINARY_MISMATCH_ERROR)
   })

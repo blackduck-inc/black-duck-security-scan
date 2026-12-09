@@ -162,8 +162,8 @@ exports.FEDRAMP_ALLOWED_BRIDGE_DOMAINS = ['repo.blackduck.com'];
 // TEMPORARY: file-name rule until the Bridge team provides the final FIPS bundle URL
 exports.FEDRAMP_BRIDGE_ZIP_FIPS_FILE_NAME_REGEX = /^[^/\\]*fips[^/\\]*\.zip$/i;
 exports.FEDRAMP_BRIDGE_URL_INVALID_ERROR = 'FedRAMP mode is enabled: bridgecli_download_url must be an https URL on an approved host ({0}) and the .zip file name must contain "fips" (for example bridge-cli-fips-bundle-win64.zip).';
-exports.FEDRAMP_BRIDGE_NOT_FIPS_ERROR = 'FedRAMP mode is enabled: the Bridge CLI found at the resolved location is not the FIPS-compliant bundle (versions.txt must contain the bridge-cli-fips-bundle entry). Provide the FIPS bundle for air-gap or bridgecli_install_directory usage. Bridge CLI will not be executed.';
-exports.FEDRAMP_BRIDGE_VERSION_NOT_FOUND_ERROR = 'FedRAMP mode is enabled: the Bridge CLI FIPS bundle version could not be determined from versions.txt (expected key: bridge-cli-fips-bundle). Bridge CLI will not be executed.';
+exports.FEDRAMP_BRIDGE_NOT_FIPS_ERROR = 'FedRAMP mode is enabled: the Bridge CLI could not be validated because versions.txt must contain the bridge-cli-bundle entry. Ensure the FIPS-compliant bundle is installed for air-gap or bridgecli_install_directory usage. Bridge CLI will not be executed.';
+exports.FEDRAMP_BRIDGE_VERSION_NOT_FOUND_ERROR = 'FedRAMP mode is enabled: the Bridge CLI FIPS bundle version could not be determined from versions.txt (expected key: bridge-cli-bundle). Bridge CLI will not be executed.';
 // FedRAMP Bridge CLI integrity checks (SI-7). The items below are ASSUMPTIONS from the plugin integrity spike
 // and must be confirmed with the Bridge team: signature file naming/format, public key, and manifest schema.
 exports.BRIDGE_CLI_SIGNATURE_FILE_SUFFIX = '.sig'; // <bundle>.zip.sig, base64-encoded DER ECDSA P-256 / SHA-256 signature
@@ -853,7 +853,7 @@ class Bridge {
         return __awaiter(this, void 0, void 0, function* () {
             try {
                 const contents = (0, fs_1.readFileSync)(bridgeVersionFilePath, 'utf-8');
-                return contents.includes(`${this.getBundleName()}: `.concat(bridgeVersion));
+                return contents.includes(`${constants.BRIDGE_CLI_BUNDLE_NAME}: `.concat(bridgeVersion));
             }
             catch (e) {
                 (0, core_1.info)('Error reading version file content: '.concat(e.message));
@@ -887,7 +887,7 @@ class Bridge {
                             const htmlResponse = response.body.trim();
                             const lines = htmlResponse.split('\n');
                             for (const line of lines) {
-                                if (line.includes(this.getBundleName())) {
+                                if (line.includes(constants.BRIDGE_CLI_BUNDLE_NAME)) {
                                     return line.split(':')[1].trim();
                                 }
                             }
@@ -934,8 +934,7 @@ class Bridge {
             }
         });
     }
-    // FedRAMP: the resolved Bridge CLI (air-gap, install directory, cached or freshly downloaded) must be the FIPS bundle.
-    // The FIPS bundle is identified by its bridge-cli-fips-bundle entry in versions.txt. Fails closed.
+    // FedRAMP: the resolved Bridge CLI must have a valid bundle version entry. Fails closed.
     verifyFipsBridge() {
         return __awaiter(this, void 0, void 0, function* () {
             if (!(0, utility_1.parseToBoolean)(inputs.FEDRAMP_MODE)) {
@@ -953,20 +952,23 @@ class Bridge {
                 (0, core_1.debug)('Unable to read the Bridge CLI version file for FIPS verification: '.concat(e.message));
                 throw new Error(constants.FEDRAMP_BRIDGE_NOT_FIPS_ERROR);
             }
-            const fipsEntry = new RegExp(`^\\s*${constants.BRIDGE_CLI_FIPS_BUNDLE_NAME}\\s*:`, 'm');
-            if (!fipsEntry.test(contents)) {
+            const bundleEntry = new RegExp(`^\\s*${constants.BRIDGE_CLI_BUNDLE_NAME}\\s*:`, 'm');
+            if (!bundleEntry.test(contents)) {
                 throw new Error(constants.FEDRAMP_BRIDGE_NOT_FIPS_ERROR);
             }
-            (0, core_1.info)('Verified that the Bridge CLI is the FIPS-compliant bundle');
+            (0, core_1.info)('Verified that the Bridge CLI versions.txt contains the expected bundle entry');
         });
     }
-    // FedRAMP CHECK 2: all files of the resolved bundle (downloaded, cached, air-gap or pre-installed) must match manifest.json
+    // FedRAMP CHECK 2: verify the Bridge CLI binary against the manifest; Bridge validates adapters when it runs them.
     verifyBundleIntegrity() {
         return __awaiter(this, void 0, void 0, function* () {
             if (!(0, utility_1.parseToBoolean)(inputs.FEDRAMP_MODE)) {
                 return;
             }
-            yield (0, bridge_integrity_1.verifyBundleFiles)(this.bridgePath, (0, bridge_integrity_1.readManifest)(this.bridgePath));
+            this.verifiedBridgeManifest = undefined;
+            const manifest = (0, bridge_integrity_1.readManifest)(this.bridgePath);
+            yield (0, bridge_integrity_1.verifyBridgeBinary)(this.bridgePath, manifest, 'CHECK 2');
+            this.verifiedBridgeManifest = manifest;
         });
     }
     // FedRAMP CHECK 3: re-verify the bridge-cli binary immediately before execution
@@ -975,7 +977,10 @@ class Bridge {
             if (!(0, utility_1.parseToBoolean)(inputs.FEDRAMP_MODE)) {
                 return;
             }
-            yield (0, bridge_integrity_1.verifyBridgeBinary)(this.bridgePath, (0, bridge_integrity_1.readManifest)(this.bridgePath));
+            if (!this.verifiedBridgeManifest) {
+                throw new Error(constants.FEDRAMP_INTEGRITY_MANIFEST_INVALID_ERROR);
+            }
+            yield (0, bridge_integrity_1.verifyBridgeBinary)(this.bridgePath, this.verifiedBridgeManifest);
         });
     }
     setBridgeExecutablePath() {
@@ -1100,7 +1105,6 @@ Object.defineProperty(exports, "__esModule", ({ value: true }));
 exports.downloadSignatureFile = downloadSignatureFile;
 exports.verifyBundleSignature = verifyBundleSignature;
 exports.readManifest = readManifest;
-exports.verifyBundleFiles = verifyBundleFiles;
 exports.verifyBridgeBinary = verifyBridgeBinary;
 const crypto = __importStar(__nccwpck_require__(76982));
 const fs = __importStar(__nccwpck_require__(79896));
@@ -1110,11 +1114,10 @@ const constants = __importStar(__nccwpck_require__(95698));
 const tool_cache_local_1 = __nccwpck_require__(21816);
 // FedRAMP Bridge CLI integrity checks (SI-7). All failures fail closed: they throw and are never overridable.
 //   CHECK 1: verify the downloaded ZIP signature (ECDSA P-256 + SHA-256) before extraction
-//   CHECK 2: verify every extracted file against manifest.json (SHA-256, executable bit, no extra files)
+//   CHECK 2: verify the Bridge CLI binary against the manifest (authenticated by CHECK 1 for downloads)
 //   CHECK 3: re-verify the bridge-cli binary immediately before execution
 const LOG_PREFIX = '[FedRAMP integrity]';
 const BRIDGE_BINARY_NAMES = ['bridge-cli', 'bridge-cli.exe'];
-const MAX_REPORTED_PROBLEMS = 10;
 // Audit log the failure (details never include secrets or key material) and fail closed
 function fail(check, detail, message) {
     (0, core_1.error)(`${LOG_PREFIX} ${check} failed: ${detail}`);
@@ -1225,66 +1228,20 @@ function readManifest(bundleDir) {
     }
     return { files: entries };
 }
-function listFiles(rootDir, currentDir = rootDir) {
-    const result = [];
-    for (const dirent of fs.readdirSync(currentDir, { withFileTypes: true })) {
-        const fullPath = path_1.default.join(currentDir, dirent.name);
-        if (dirent.isDirectory()) {
-            result.push(...listFiles(rootDir, fullPath));
-        }
-        else {
-            result.push(path_1.default.relative(rootDir, fullPath).replace(/\\/g, '/'));
-        }
-    }
-    return result;
-}
-// CHECK 2: every file must match the manifest, and no extra files may exist
-function verifyBundleFiles(bundleDir, manifest) {
-    return __awaiter(this, void 0, void 0, function* () {
-        const problems = [];
-        const root = path_1.default.resolve(bundleDir);
-        for (const entry of manifest.files) {
-            const fullPath = path_1.default.resolve(root, entry.path);
-            if (!fullPath.startsWith(root.concat(path_1.default.sep)) || !fs.existsSync(fullPath)) {
-                problems.push(`missing: ${entry.path}`);
-                continue;
-            }
-            if ((yield sha256File(fullPath)) !== entry.sha256) {
-                problems.push(`hash mismatch: ${entry.path}`);
-            }
-            if (process.platform !== 'win32' && entry.executable !== undefined) {
-                const isExecutable = (fs.statSync(fullPath).mode & 0o111) !== 0;
-                if (isExecutable !== entry.executable) {
-                    problems.push(`executable bit mismatch: ${entry.path}`);
-                }
-            }
-        }
-        const expected = new Set(manifest.files.map(entry => entry.path));
-        for (const relativePath of listFiles(root)) {
-            if (relativePath !== constants.BRIDGE_CLI_MANIFEST_FILE_NAME && !expected.has(relativePath)) {
-                problems.push(`unexpected file: ${relativePath}`);
-            }
-        }
-        if (problems.length > 0) {
-            problems.forEach(problem => (0, core_1.error)(`${LOG_PREFIX} CHECK 2 failed: ${problem}`));
-            const summary = problems.slice(0, MAX_REPORTED_PROBLEMS).join('; ').concat(problems.length > MAX_REPORTED_PROBLEMS ? `; and ${problems.length - MAX_REPORTED_PROBLEMS} more` : '');
-            throw new Error(constants.FEDRAMP_INTEGRITY_FILE_MISMATCH_ERROR.replace('{0}', summary));
-        }
-        (0, core_1.info)(`${LOG_PREFIX} CHECK 2 passed: ${manifest.files.length} files verified against ${constants.BRIDGE_CLI_MANIFEST_FILE_NAME}`);
-    });
-}
-// CHECK 3: re-hash the bridge-cli binary right before it is executed
-function verifyBridgeBinary(bundleDir, manifest) {
-    return __awaiter(this, void 0, void 0, function* () {
+// CHECK 2 and CHECK 3 verify only the Bridge CLI binary. Bridge validates adapters when it runs them.
+function verifyBridgeBinary(bundleDir_1, manifest_1) {
+    return __awaiter(this, arguments, void 0, function* (bundleDir, manifest, check = 'CHECK 3') {
+        const failureMessage = (detail) => check === 'CHECK 2' ? constants.FEDRAMP_INTEGRITY_FILE_MISMATCH_ERROR.replace('{0}', detail) : constants.FEDRAMP_INTEGRITY_BINARY_MISMATCH_ERROR;
         const entry = manifest.files.find(file => BRIDGE_BINARY_NAMES.includes(file.path));
         if (!entry) {
-            fail('CHECK 3', 'the bridge-cli binary is not listed in the manifest', constants.FEDRAMP_INTEGRITY_BINARY_MISMATCH_ERROR);
+            fail(check, 'the bridge-cli binary is not listed in the manifest', failureMessage('bridge-cli is not listed'));
         }
         const binaryPath = path_1.default.join(bundleDir, entry.path);
         if (!fs.existsSync(binaryPath) || (yield sha256File(binaryPath)) !== entry.sha256) {
-            fail('CHECK 3', `${entry.path} does not match the manifest`, constants.FEDRAMP_INTEGRITY_BINARY_MISMATCH_ERROR);
+            fail(check, `${entry.path} does not match the manifest`, failureMessage(`${entry.path} is missing or does not match the manifest`));
         }
-        (0, core_1.info)(`${LOG_PREFIX} CHECK 3 passed: ${entry.path} verified immediately before execution`);
+        const successMessage = check === 'CHECK 2' ? `${entry.path} verified against ${constants.BRIDGE_CLI_MANIFEST_FILE_NAME}` : `${entry.path} verified immediately before execution`;
+        (0, core_1.info)(`${LOG_PREFIX} ${check} passed: ${successMessage}`);
     });
 }
 
@@ -3941,7 +3898,7 @@ function run() {
             // Get Bridge version from bridge Path
             // FedRAMP: never execute a local, cached or downloaded Bridge CLI unless it is the FIPS bundle
             yield sb.verifyFipsBridge();
-            // FedRAMP CHECK 2: verify all Bridge CLI files against the manifest
+            // FedRAMP CHECK 2: verify the Bridge CLI binary against the manifest
             yield sb.verifyBundleIntegrity();
             bridgeVersion = getBridgeVersion(sb.bridgePath);
             // FedRAMP: an unknown version must not silently select default SARIF paths or skip source upload validation
@@ -4072,8 +4029,7 @@ function getBridgeVersion(bridgePath) {
     try {
         const versionFilePath = (0, path_1.join)(bridgePath, 'versions.txt');
         const content = (0, fs_1.readFileSync)(versionFilePath, 'utf-8');
-        const bundleName = (0, utility_1.parseToBoolean)(inputs.FEDRAMP_MODE) ? constants.BRIDGE_CLI_FIPS_BUNDLE_NAME : constants.BRIDGE_CLI_BUNDLE_NAME;
-        const match = content.match(new RegExp(`${bundleName}:\\s*([0-9.]+[a-zA-Z0-9]*)`));
+        const match = content.match(new RegExp(`${constants.BRIDGE_CLI_BUNDLE_NAME}:\\s*([0-9.]+[a-zA-Z0-9]*)`));
         if (match && match[1]) {
             return match[1];
         }
@@ -136284,6 +136240,42 @@ class StorageContextClient extends import_src.StorageClient {
 
 /***/ }),
 
+/***/ 75156:
+/***/ ((module) => {
+
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var generatedModels_exports = {};
+__export(generatedModels_exports, {
+  KnownEncryptionAlgorithmType: () => KnownEncryptionAlgorithmType
+});
+module.exports = __toCommonJS(generatedModels_exports);
+var KnownEncryptionAlgorithmType = /* @__PURE__ */ ((KnownEncryptionAlgorithmType2) => {
+  KnownEncryptionAlgorithmType2["AES256"] = "AES256";
+  return KnownEncryptionAlgorithmType2;
+})(KnownEncryptionAlgorithmType || {});
+// Annotate the CommonJS export names for ESM import in node:
+0 && (0);
+//# sourceMappingURL=generatedModels.js.map
+
+
+/***/ }),
+
 /***/ 95368:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
@@ -147044,6 +147036,176 @@ const listType = {
 
 /***/ }),
 
+/***/ 56520:
+/***/ ((module) => {
+
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var appendBlob_exports = {};
+module.exports = __toCommonJS(appendBlob_exports);
+//# sourceMappingURL=appendBlob.js.map
+
+
+/***/ }),
+
+/***/ 6040:
+/***/ ((module) => {
+
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var blob_exports = {};
+module.exports = __toCommonJS(blob_exports);
+//# sourceMappingURL=blob.js.map
+
+
+/***/ }),
+
+/***/ 20937:
+/***/ ((module) => {
+
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var blockBlob_exports = {};
+module.exports = __toCommonJS(blockBlob_exports);
+//# sourceMappingURL=blockBlob.js.map
+
+
+/***/ }),
+
+/***/ 31284:
+/***/ ((module) => {
+
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var container_exports = {};
+module.exports = __toCommonJS(container_exports);
+//# sourceMappingURL=container.js.map
+
+
+/***/ }),
+
+/***/ 92147:
+/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __reExport = (target, mod, secondTarget) => (__copyProps(target, mod, "default"), secondTarget && __copyProps(secondTarget, mod, "default"));
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var operationsInterfaces_exports = {};
+module.exports = __toCommonJS(operationsInterfaces_exports);
+__reExport(operationsInterfaces_exports, __nccwpck_require__(17688), module.exports);
+__reExport(operationsInterfaces_exports, __nccwpck_require__(31284), module.exports);
+__reExport(operationsInterfaces_exports, __nccwpck_require__(6040), module.exports);
+__reExport(operationsInterfaces_exports, __nccwpck_require__(26395), module.exports);
+__reExport(operationsInterfaces_exports, __nccwpck_require__(56520), module.exports);
+__reExport(operationsInterfaces_exports, __nccwpck_require__(20937), module.exports);
+// Annotate the CommonJS export names for ESM import in node:
+0 && (0);
+//# sourceMappingURL=index.js.map
+
+
+/***/ }),
+
+/***/ 26395:
+/***/ ((module) => {
+
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var pageBlob_exports = {};
+module.exports = __toCommonJS(pageBlob_exports);
+//# sourceMappingURL=pageBlob.js.map
+
+
+/***/ }),
+
+/***/ 17688:
+/***/ ((module) => {
+
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+var service_exports = {};
+module.exports = __toCommonJS(service_exports);
+//# sourceMappingURL=service.js.map
+
+
+/***/ }),
+
 /***/ 83384:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
@@ -150611,176 +150773,6 @@ const filterBlobsOperationSpec = {
 
 /***/ }),
 
-/***/ 56520:
-/***/ ((module) => {
-
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-  }
-  return to;
-};
-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var appendBlob_exports = {};
-module.exports = __toCommonJS(appendBlob_exports);
-//# sourceMappingURL=appendBlob.js.map
-
-
-/***/ }),
-
-/***/ 6040:
-/***/ ((module) => {
-
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-  }
-  return to;
-};
-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var blob_exports = {};
-module.exports = __toCommonJS(blob_exports);
-//# sourceMappingURL=blob.js.map
-
-
-/***/ }),
-
-/***/ 20937:
-/***/ ((module) => {
-
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-  }
-  return to;
-};
-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var blockBlob_exports = {};
-module.exports = __toCommonJS(blockBlob_exports);
-//# sourceMappingURL=blockBlob.js.map
-
-
-/***/ }),
-
-/***/ 31284:
-/***/ ((module) => {
-
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-  }
-  return to;
-};
-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var container_exports = {};
-module.exports = __toCommonJS(container_exports);
-//# sourceMappingURL=container.js.map
-
-
-/***/ }),
-
-/***/ 92147:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
-
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-  }
-  return to;
-};
-var __reExport = (target, mod, secondTarget) => (__copyProps(target, mod, "default"), secondTarget && __copyProps(secondTarget, mod, "default"));
-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var operationsInterfaces_exports = {};
-module.exports = __toCommonJS(operationsInterfaces_exports);
-__reExport(operationsInterfaces_exports, __nccwpck_require__(17688), module.exports);
-__reExport(operationsInterfaces_exports, __nccwpck_require__(31284), module.exports);
-__reExport(operationsInterfaces_exports, __nccwpck_require__(6040), module.exports);
-__reExport(operationsInterfaces_exports, __nccwpck_require__(26395), module.exports);
-__reExport(operationsInterfaces_exports, __nccwpck_require__(56520), module.exports);
-__reExport(operationsInterfaces_exports, __nccwpck_require__(20937), module.exports);
-// Annotate the CommonJS export names for ESM import in node:
-0 && (0);
-//# sourceMappingURL=index.js.map
-
-
-/***/ }),
-
-/***/ 26395:
-/***/ ((module) => {
-
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-  }
-  return to;
-};
-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var pageBlob_exports = {};
-module.exports = __toCommonJS(pageBlob_exports);
-//# sourceMappingURL=pageBlob.js.map
-
-
-/***/ }),
-
-/***/ 17688:
-/***/ ((module) => {
-
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-  }
-  return to;
-};
-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var service_exports = {};
-module.exports = __toCommonJS(service_exports);
-//# sourceMappingURL=service.js.map
-
-
-/***/ }),
-
 /***/ 33222:
 /***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
 
@@ -150867,42 +150859,6 @@ class StorageClient extends coreHttpCompat.ExtendedServiceClient {
 // Annotate the CommonJS export names for ESM import in node:
 0 && (0);
 //# sourceMappingURL=storageClient.js.map
-
-
-/***/ }),
-
-/***/ 75156:
-/***/ ((module) => {
-
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __export = (target, all) => {
-  for (var name in all)
-    __defProp(target, name, { get: all[name], enumerable: true });
-};
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-  }
-  return to;
-};
-var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-var generatedModels_exports = {};
-__export(generatedModels_exports, {
-  KnownEncryptionAlgorithmType: () => KnownEncryptionAlgorithmType
-});
-module.exports = __toCommonJS(generatedModels_exports);
-var KnownEncryptionAlgorithmType = /* @__PURE__ */ ((KnownEncryptionAlgorithmType2) => {
-  KnownEncryptionAlgorithmType2["AES256"] = "AES256";
-  return KnownEncryptionAlgorithmType2;
-})(KnownEncryptionAlgorithmType || {});
-// Annotate the CommonJS export names for ESM import in node:
-0 && (0);
-//# sourceMappingURL=generatedModels.js.map
 
 
 /***/ }),

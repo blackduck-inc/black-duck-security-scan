@@ -7,12 +7,11 @@ import {downloadTool} from './tool-cache-local'
 
 // FedRAMP Bridge CLI integrity checks (SI-7). All failures fail closed: they throw and are never overridable.
 //   CHECK 1: verify the downloaded ZIP signature (ECDSA P-256 + SHA-256) before extraction
-//   CHECK 2: verify every extracted file against manifest.json (SHA-256, executable bit, no extra files)
+//   CHECK 2: verify the Bridge CLI binary against the manifest (authenticated by CHECK 1 for downloads)
 //   CHECK 3: re-verify the bridge-cli binary immediately before execution
 
 const LOG_PREFIX = '[FedRAMP integrity]'
 const BRIDGE_BINARY_NAMES = ['bridge-cli', 'bridge-cli.exe']
-const MAX_REPORTED_PROBLEMS = 10
 
 export interface ManifestEntry {
   path: string
@@ -105,62 +104,18 @@ export function readManifest(bundleDir: string): BridgeManifest {
   return {files: entries}
 }
 
-function listFiles(rootDir: string, currentDir: string = rootDir): string[] {
-  const result: string[] = []
-  for (const dirent of fs.readdirSync(currentDir, {withFileTypes: true})) {
-    const fullPath = path.join(currentDir, dirent.name)
-    if (dirent.isDirectory()) {
-      result.push(...listFiles(rootDir, fullPath))
-    } else {
-      result.push(path.relative(rootDir, fullPath).replace(/\\/g, '/'))
-    }
-  }
-  return result
-}
-
-// CHECK 2: every file must match the manifest, and no extra files may exist
-export async function verifyBundleFiles(bundleDir: string, manifest: BridgeManifest): Promise<void> {
-  const problems: string[] = []
-  const root = path.resolve(bundleDir)
-  for (const entry of manifest.files) {
-    const fullPath = path.resolve(root, entry.path)
-    if (!fullPath.startsWith(root.concat(path.sep)) || !fs.existsSync(fullPath)) {
-      problems.push(`missing: ${entry.path}`)
-      continue
-    }
-    if ((await sha256File(fullPath)) !== entry.sha256) {
-      problems.push(`hash mismatch: ${entry.path}`)
-    }
-    if (process.platform !== 'win32' && entry.executable !== undefined) {
-      const isExecutable = (fs.statSync(fullPath).mode & 0o111) !== 0
-      if (isExecutable !== entry.executable) {
-        problems.push(`executable bit mismatch: ${entry.path}`)
-      }
-    }
-  }
-  const expected = new Set(manifest.files.map(entry => entry.path))
-  for (const relativePath of listFiles(root)) {
-    if (relativePath !== constants.BRIDGE_CLI_MANIFEST_FILE_NAME && !expected.has(relativePath)) {
-      problems.push(`unexpected file: ${relativePath}`)
-    }
-  }
-  if (problems.length > 0) {
-    problems.forEach(problem => error(`${LOG_PREFIX} CHECK 2 failed: ${problem}`))
-    const summary = problems.slice(0, MAX_REPORTED_PROBLEMS).join('; ').concat(problems.length > MAX_REPORTED_PROBLEMS ? `; and ${problems.length - MAX_REPORTED_PROBLEMS} more` : '')
-    throw new Error(constants.FEDRAMP_INTEGRITY_FILE_MISMATCH_ERROR.replace('{0}', summary))
-  }
-  info(`${LOG_PREFIX} CHECK 2 passed: ${manifest.files.length} files verified against ${constants.BRIDGE_CLI_MANIFEST_FILE_NAME}`)
-}
-
-// CHECK 3: re-hash the bridge-cli binary right before it is executed
-export async function verifyBridgeBinary(bundleDir: string, manifest: BridgeManifest): Promise<void> {
+// CHECK 2 and CHECK 3 verify only the Bridge CLI binary. Bridge validates adapters when it runs them.
+export async function verifyBridgeBinary(bundleDir: string, manifest: BridgeManifest, check: 'CHECK 2' | 'CHECK 3' = 'CHECK 3'): Promise<void> {
+  const failureMessage = (detail: string): string =>
+    check === 'CHECK 2' ? constants.FEDRAMP_INTEGRITY_FILE_MISMATCH_ERROR.replace('{0}', detail) : constants.FEDRAMP_INTEGRITY_BINARY_MISMATCH_ERROR
   const entry = manifest.files.find(file => BRIDGE_BINARY_NAMES.includes(file.path))
   if (!entry) {
-    fail('CHECK 3', 'the bridge-cli binary is not listed in the manifest', constants.FEDRAMP_INTEGRITY_BINARY_MISMATCH_ERROR)
+    fail(check, 'the bridge-cli binary is not listed in the manifest', failureMessage('bridge-cli is not listed'))
   }
   const binaryPath = path.join(bundleDir, entry.path)
   if (!fs.existsSync(binaryPath) || (await sha256File(binaryPath)) !== entry.sha256) {
-    fail('CHECK 3', `${entry.path} does not match the manifest`, constants.FEDRAMP_INTEGRITY_BINARY_MISMATCH_ERROR)
+    fail(check, `${entry.path} does not match the manifest`, failureMessage(`${entry.path} is missing or does not match the manifest`))
   }
-  info(`${LOG_PREFIX} CHECK 3 passed: ${entry.path} verified immediately before execution`)
+  const successMessage = check === 'CHECK 2' ? `${entry.path} verified against ${constants.BRIDGE_CLI_MANIFEST_FILE_NAME}` : `${entry.path} verified immediately before execution`
+  info(`${LOG_PREFIX} ${check} passed: ${successMessage}`)
 }

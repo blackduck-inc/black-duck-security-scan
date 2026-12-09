@@ -159,8 +159,8 @@ export const FEDRAMP_ALLOWED_BRIDGE_DOMAINS = ['repo.blackduck.com']
 // TEMPORARY: file-name rule until the Bridge team provides the final FIPS bundle URL
 export const FEDRAMP_BRIDGE_ZIP_FIPS_FILE_NAME_REGEX = /^[^/\\]*fips[^/\\]*\.zip$/i
 export const FEDRAMP_BRIDGE_URL_INVALID_ERROR = 'FedRAMP mode is enabled: bridgecli_download_url must be an https URL on an approved host ({0}) and the .zip file name must contain "fips" (for example bridge-cli-fips-bundle-win64.zip).'
-export const FEDRAMP_BRIDGE_NOT_FIPS_ERROR = 'FedRAMP mode is enabled: the Bridge CLI found at the resolved location is not the FIPS-compliant bundle (versions.txt must contain the bridge-cli-fips-bundle entry). Provide the FIPS bundle for air-gap or bridgecli_install_directory usage. Bridge CLI will not be executed.'
-export const FEDRAMP_BRIDGE_VERSION_NOT_FOUND_ERROR = 'FedRAMP mode is enabled: the Bridge CLI FIPS bundle version could not be determined from versions.txt (expected key: bridge-cli-fips-bundle). Bridge CLI will not be executed.'
+export const FEDRAMP_BRIDGE_NOT_FIPS_ERROR = 'FedRAMP mode is enabled: the Bridge CLI could not be validated because versions.txt must contain the bridge-cli-bundle entry. Ensure the FIPS-compliant bundle is installed for air-gap or bridgecli_install_directory usage. Bridge CLI will not be executed.'
+export const FEDRAMP_BRIDGE_VERSION_NOT_FOUND_ERROR = 'FedRAMP mode is enabled: the Bridge CLI FIPS bundle version could not be determined from versions.txt (expected key: bridge-cli-bundle). Bridge CLI will not be executed.'
 
 // FedRAMP Bridge CLI integrity checks (SI-7). The items below are ASSUMPTIONS from the plugin integrity spike
 // and must be confirmed with the Bridge team: signature file naming/format, public key, and manifest schema.

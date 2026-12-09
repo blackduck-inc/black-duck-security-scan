@@ -90,15 +90,14 @@ describe('FedRAMP fail-fast validation in run()', () => {
 
   it('fails closed when the FIPS bundle version cannot be determined', async () => {
     setInput('BRIDGE_CLI_DOWNLOAD_URL', '')
-    // versions.txt mock only contains the standard bundle key, so the FIPS version is empty
+    ;(fs.readFileSync as jest.Mock).mockReturnValue('some-other-bundle: 0.1.0')
     await expect(run()).rejects.toThrow(constants.FEDRAMP_BRIDGE_VERSION_NOT_FOUND_ERROR)
     expect(executeBridgeSpy).not.toHaveBeenCalled()
   })
 
   describe('with a valid Bridge URL configuration', () => {
-    // The Bridge folder's versions.txt lists the FIPS bundle, so the empty-version guard passes
     const withFipsVersionsFile = (): void => {
-      ;(fs.readFileSync as jest.Mock).mockReturnValue('bridge-cli-fips-bundle: 3.9.0')
+      ;(fs.readFileSync as jest.Mock).mockReturnValue('bridge-cli-bundle: 3.9.0')
     }
 
     afterEach(() => {

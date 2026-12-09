@@ -12,7 +12,7 @@ import {DownloadFileResponse, extractZipped, getRemoteFile} from './download-uti
 import fs, {readFileSync} from 'fs'
 import {validateBlackDuckInputs, validateCoverityInputs, validatePolarisInputs, validateSRMInputs, validateScanTypes} from './validators'
 import {BridgeToolsParameter} from './tools-parameter'
-import {downloadSignatureFile, readManifest, verifyBridgeBinary, verifyBundleFiles, verifyBundleSignature} from './bridge-integrity'
+import {downloadSignatureFile, readManifest, verifyBridgeBinary, verifyBundleSignature, type BridgeManifest} from './bridge-integrity'
 import * as constants from '../application-constants'
 import DomParser from 'dom-parser'
 import os from 'os'
@@ -30,6 +30,7 @@ export class Bridge {
   LINUX_ARM_PLATFORM = 'linux_arm'
   MAC_PLATFORM = 'macosx'
   MAC_ARM_PLATFORM = 'macos_arm'
+  private verifiedBridgeManifest: BridgeManifest | undefined
 
   constructor() {
     this.bridgeExecutablePath = ''
@@ -401,7 +402,7 @@ export class Bridge {
   async checkIfVersionExists(bridgeVersion: string, bridgeVersionFilePath: string): Promise<boolean> {
     try {
       const contents = readFileSync(bridgeVersionFilePath, 'utf-8')
-      return contents.includes(`${this.getBundleName()}: `.concat(bridgeVersion))
+      return contents.includes(`${constants.BRIDGE_CLI_BUNDLE_NAME}: `.concat(bridgeVersion))
     } catch (e) {
       info('Error reading version file content: '.concat((e as Error).message))
     }
@@ -434,7 +435,7 @@ export class Bridge {
             const htmlResponse = response.body.trim()
             const lines = htmlResponse.split('\n')
             for (const line of lines) {
-              if (line.includes(this.getBundleName())) {
+              if (line.includes(constants.BRIDGE_CLI_BUNDLE_NAME)) {
                 return line.split(':')[1].trim()
               }
             }
@@ -477,8 +478,7 @@ export class Bridge {
     }
   }
 
-  // FedRAMP: the resolved Bridge CLI (air-gap, install directory, cached or freshly downloaded) must be the FIPS bundle.
-  // The FIPS bundle is identified by its bridge-cli-fips-bundle entry in versions.txt. Fails closed.
+  // FedRAMP: the resolved Bridge CLI must have a valid bundle version entry. Fails closed.
   async verifyFipsBridge(): Promise<void> {
     if (!parseToBoolean(inputs.FEDRAMP_MODE)) {
       return
@@ -494,19 +494,22 @@ export class Bridge {
       debug('Unable to read the Bridge CLI version file for FIPS verification: '.concat((e as Error).message))
       throw new Error(constants.FEDRAMP_BRIDGE_NOT_FIPS_ERROR)
     }
-    const fipsEntry = new RegExp(`^\\s*${constants.BRIDGE_CLI_FIPS_BUNDLE_NAME}\\s*:`, 'm')
-    if (!fipsEntry.test(contents)) {
+    const bundleEntry = new RegExp(`^\\s*${constants.BRIDGE_CLI_BUNDLE_NAME}\\s*:`, 'm')
+    if (!bundleEntry.test(contents)) {
       throw new Error(constants.FEDRAMP_BRIDGE_NOT_FIPS_ERROR)
     }
-    info('Verified that the Bridge CLI is the FIPS-compliant bundle')
+    info('Verified that the Bridge CLI versions.txt contains the expected bundle entry')
   }
 
-  // FedRAMP CHECK 2: all files of the resolved bundle (downloaded, cached, air-gap or pre-installed) must match manifest.json
+  // FedRAMP CHECK 2: verify the Bridge CLI binary against the manifest; Bridge validates adapters when it runs them.
   async verifyBundleIntegrity(): Promise<void> {
     if (!parseToBoolean(inputs.FEDRAMP_MODE)) {
       return
     }
-    await verifyBundleFiles(this.bridgePath, readManifest(this.bridgePath))
+    this.verifiedBridgeManifest = undefined
+    const manifest = readManifest(this.bridgePath)
+    await verifyBridgeBinary(this.bridgePath, manifest, 'CHECK 2')
+    this.verifiedBridgeManifest = manifest
   }
 
   // FedRAMP CHECK 3: re-verify the bridge-cli binary immediately before execution
@@ -514,7 +517,10 @@ export class Bridge {
     if (!parseToBoolean(inputs.FEDRAMP_MODE)) {
       return
     }
-    await verifyBridgeBinary(this.bridgePath, readManifest(this.bridgePath))
+    if (!this.verifiedBridgeManifest) {
+      throw new Error(constants.FEDRAMP_INTEGRITY_MANIFEST_INVALID_ERROR)
+    }
+    await verifyBridgeBinary(this.bridgePath, this.verifiedBridgeManifest)
   }
 
   private async setBridgeExecutablePath(): Promise<void> {

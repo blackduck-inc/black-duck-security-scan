@@ -45,7 +45,7 @@ export async function run() {
     // Get Bridge version from bridge Path
     // FedRAMP: never execute a local, cached or downloaded Bridge CLI unless it is the FIPS bundle
     await sb.verifyFipsBridge()
-    // FedRAMP CHECK 2: verify all Bridge CLI files against the manifest
+    // FedRAMP CHECK 2: verify the Bridge CLI binary against the manifest
     await sb.verifyBundleIntegrity()
     bridgeVersion = getBridgeVersion(sb.bridgePath)
     // FedRAMP: an unknown version must not silently select default SARIF paths or skip source upload validation
@@ -178,8 +178,7 @@ function getBridgeVersion(bridgePath: string): string {
   try {
     const versionFilePath = join(bridgePath, 'versions.txt')
     const content = readFileSync(versionFilePath, 'utf-8')
-    const bundleName = parseToBoolean(inputs.FEDRAMP_MODE) ? constants.BRIDGE_CLI_FIPS_BUNDLE_NAME : constants.BRIDGE_CLI_BUNDLE_NAME
-    const match = content.match(new RegExp(`${bundleName}:\\s*([0-9.]+[a-zA-Z0-9]*)`))
+    const match = content.match(new RegExp(`${constants.BRIDGE_CLI_BUNDLE_NAME}:\\s*([0-9.]+[a-zA-Z0-9]*)`))
     if (match && match[1]) {
       return match[1]
     }

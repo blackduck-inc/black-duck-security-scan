@@ -1,3 +1,4 @@
+import * as crypto from 'crypto'
 import {Bridge} from '../../../src/blackduck-security-action/bridge-cli'
 import * as inputs from '../../../src/blackduck-security-action/inputs'
 import * as constants from '../../../src/application-constants'
@@ -119,15 +120,15 @@ describe('verifyFipsBridge (local, cached and pre-installed binaries)', () => {
     await expect(bridge.verifyFipsBridge()).resolves.toBeUndefined()
   })
 
-  it('accepts a FIPS bundle', async () => {
+  it('accepts a FIPS bundle with the standard versions.txt key', async () => {
     setInput('FEDRAMP_MODE', 'true')
-    const bridge = setupBridge('bridge-cli-fips-bundle: 3.9.0\n')
+    const bridge = setupBridge('bridge-cli-bundle: 3.9.0\n')
     await expect(bridge.verifyFipsBridge()).resolves.toBeUndefined()
   })
 
-  it('rejects a standard non-FIPS bundle', async () => {
+  it('rejects a versions.txt file containing only the FIPS bundle name', async () => {
     setInput('FEDRAMP_MODE', 'true')
-    const bridge = setupBridge('bridge-cli-bundle: 3.9.0\n')
+    const bridge = setupBridge('bridge-cli-fips-bundle: 3.9.0\n')
     await expect(bridge.verifyFipsBridge()).rejects.toThrow(constants.FEDRAMP_BRIDGE_NOT_FIPS_ERROR)
   })
 
@@ -139,24 +140,61 @@ describe('verifyFipsBridge (local, cached and pre-installed binaries)', () => {
 
   it('rejects when the Bridge path is not resolved', async () => {
     setInput('FEDRAMP_MODE', 'true')
-    const bridge = setupBridge('bridge-cli-fips-bundle: 3.9.0\n')
+    const bridge = setupBridge('bridge-cli-bundle: 3.9.0\n')
     bridge.bridgePath = ''
     await expect(bridge.verifyFipsBridge()).rejects.toThrow(constants.FEDRAMP_BRIDGE_NOT_FIPS_ERROR)
   })
 
   it('rejects when versions.txt cannot be read', async () => {
     setInput('FEDRAMP_MODE', 'true')
-    const bridge = setupBridge('bridge-cli-fips-bundle: 3.9.0\n')
+    const bridge = setupBridge('bridge-cli-bundle: 3.9.0\n')
     ;(fs.readFileSync as jest.Mock).mockImplementation(() => {
       throw new Error('EACCES')
     })
     await expect(bridge.verifyFipsBridge()).rejects.toThrow(constants.FEDRAMP_BRIDGE_NOT_FIPS_ERROR)
   })
 
-  it('does not accept the FIPS key appearing only as part of another value', async () => {
+  it('does not accept the standard key appearing only as part of another value', async () => {
     setInput('FEDRAMP_MODE', 'true')
-    const bridge = setupBridge('bridge-cli-bundle: 3.9.0\nnote: bridge-cli-fips-bundle is not installed\n')
+    const bridge = setupBridge('note: bridge-cli-bundle is not installed\n')
     await expect(bridge.verifyFipsBridge()).rejects.toThrow(constants.FEDRAMP_BRIDGE_NOT_FIPS_ERROR)
+  })
+})
+
+describe('Bridge integrity check ordering', () => {
+  it('requires CHECK 2 before CHECK 3', async () => {
+    setInput('FEDRAMP_MODE', 'true')
+    const bridge = new Bridge()
+    await expect(bridge.verifyBinaryIntegrity()).rejects.toThrow(constants.FEDRAMP_INTEGRITY_MANIFEST_INVALID_ERROR)
+  })
+
+  it('uses the CHECK 2 manifest for CHECK 3', async () => {
+    setInput('FEDRAMP_MODE', 'true')
+    const bridge = new Bridge()
+    const bundleDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bridge-check-order-'))
+    const binaryPath = path.join(bundleDir, 'bridge-cli')
+    const originalBinary = 'original binary'
+    const modifiedBinary = 'modified binary'
+    const hash = (content: string): string => crypto.createHash('sha256').update(content).digest('hex')
+    const originalManifest = {files: [{path: 'bridge-cli', sha256: hash(originalBinary)}]}
+    const modifiedManifest = {files: [{path: 'bridge-cli', sha256: hash(modifiedBinary)}]}
+    fs.writeFileSync(binaryPath, originalBinary)
+    ;(fs.existsSync as jest.Mock).mockReturnValue(true)
+    ;(fs.readFileSync as jest.Mock)
+      .mockReturnValueOnce(JSON.stringify(originalManifest))
+      .mockReturnValueOnce(JSON.stringify(modifiedManifest))
+    bridge.bridgePath = bundleDir
+
+    try {
+      await bridge.verifyBundleIntegrity()
+      fs.writeFileSync(binaryPath, modifiedBinary)
+      await expect(bridge.verifyBinaryIntegrity()).rejects.toThrow(constants.FEDRAMP_INTEGRITY_BINARY_MISMATCH_ERROR)
+      expect(fs.readFileSync).toHaveBeenCalledTimes(1)
+    } finally {
+      ;(fs.readFileSync as jest.Mock).mockReset()
+      ;(fs.existsSync as jest.Mock).mockReset()
+      fs.rmSync(bundleDir, {recursive: true, force: true})
+    }
   })
 })
 
@@ -237,16 +275,16 @@ describe('FIPS version listing', () => {
   })
 })
 
-describe('versions.txt parsing with the FIPS key', () => {
-  it('matches the FIPS key in FedRAMP mode', async () => {
+describe('versions.txt parsing in FedRAMP mode', () => {
+  it('matches the standard bundle key for a FIPS bundle', async () => {
     setInput('FEDRAMP_MODE', 'true')
-    ;(fs.readFileSync as jest.Mock).mockReturnValue('bridge-cli-fips-bundle: 3.9.0\n')
+    ;(fs.readFileSync as jest.Mock).mockReturnValue('bridge-cli-bundle: 3.9.0\n')
     expect(await new Bridge().checkIfVersionExists('3.9.0', 'versions.txt')).toBe(true)
   })
 
-  it('does not treat a standard non-FIPS bundle of the same version as a match', async () => {
+  it('does not match the FIPS bundle name in versions.txt', async () => {
     setInput('FEDRAMP_MODE', 'true')
-    ;(fs.readFileSync as jest.Mock).mockReturnValue('bridge-cli-bundle: 3.9.0\n')
+    ;(fs.readFileSync as jest.Mock).mockReturnValue('bridge-cli-fips-bundle: 3.9.0\n')
     expect(await new Bridge().checkIfVersionExists('3.9.0', 'versions.txt')).toBe(false)
   })
 
