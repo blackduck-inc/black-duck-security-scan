@@ -1,4 +1,5 @@
 import * as fs from 'fs'
+import * as os from 'os'
 import {error} from '@actions/core'
 import * as constants from '../application-constants'
 import * as inputs from './inputs'
@@ -21,6 +22,53 @@ export function validateBlackduckFailureSeverities(severities: string[]): boolea
     return false
   }
   return true
+}
+
+export function validateFedRAMPMode(): string[] {
+  const errors: string[] = []
+  if (inputs.FEDRAMP_MODE.toLowerCase() !== 'true') {
+    return errors
+  }
+  // No macOS Intel support for the FIPS Bridge CLI
+  if (process.platform === constants.MAC_PLATFORM_NAME && os.arch() !== 'arm64') {
+    errors.push(constants.FEDRAMP_MAC_INTEL_UNSUPPORTED_ERROR)
+  }
+  // Custom Bridge CLI download URL (optional): must be https, on an approved host, and the .zip file name must contain "fips"
+  const bridgeUrl = inputs.BRIDGE_CLI_DOWNLOAD_URL
+  if (bridgeUrl && !isFedRAMPBridgeUrlValid(bridgeUrl)) {
+    errors.push(constants.FEDRAMP_BRIDGE_URL_INVALID_ERROR.replace('{0}', constants.FEDRAMP_ALLOWED_BRIDGE_DOMAINS.join(', ')))
+  }
+  return errors
+}
+
+// Hostname-only match (exact or subdomain), https required, file name must match the FIPS regex; never logs the URL
+function isFedRAMPBridgeUrlValid(url: string): boolean {
+  try {
+    const parsed = new URL(url)
+    const hostname = parsed.hostname.toLowerCase()
+    const hostAllowed = constants.FEDRAMP_ALLOWED_BRIDGE_DOMAINS.some(domain => hostname === domain || hostname.endsWith(`.${domain}`))
+    if (parsed.protocol !== 'https:' || !hostAllowed) {
+      return false
+    }
+    const fileName = decodeURIComponent(parsed.pathname.split('/').pop() || '')
+    return constants.FEDRAMP_BRIDGE_ZIP_FIPS_FILE_NAME_REGEX.test(fileName)
+  } catch {
+    return false
+  }
+}
+
+// In FedRAMP mode the Bridge command may only contain non-secret flags; tokens must go via the input JSON file
+export function validateFedRAMPCommand(command: string): string[] {
+  const errors: string[] = []
+  if (inputs.FEDRAMP_MODE.toLowerCase() !== 'true') {
+    return errors
+  }
+  const flags = command.match(/(?:^|\s)--[A-Za-z0-9_-]+/g) || []
+  const hasDisallowedFlag = flags.some(flag => !constants.FEDRAMP_ALLOWED_COMMAND_FLAGS.includes(flag.trim()))
+  if (hasDisallowedFlag) {
+    errors.push(constants.FEDRAMP_TOKEN_ARGUMENT_ERROR)
+  }
+  return errors
 }
 
 export function validateScanTypes(): string[] {
