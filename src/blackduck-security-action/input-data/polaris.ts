@@ -30,9 +30,16 @@ export interface PolarisFixPrData {
   filter?: PolarisFixPrFilterData
 }
 
+export enum POLARIS_FIXPR_FILTER_CONFIDENCE {
+  HIGH = 'High',
+  MEDIUM = 'Medium',
+  LOW = 'Low'
+}
+
 export interface PolarisFixPrFilterData {
   severities?: string[]
   issueTypes?: string[]
+  confidence?: POLARIS_FIXPR_FILTER_CONFIDENCE
 }
 
 export interface PolarisPrCommentFilterData {

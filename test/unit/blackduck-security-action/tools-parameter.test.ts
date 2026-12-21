@@ -2112,6 +2112,130 @@ test('Test getFormattedCommandForPolaris - fix pr filter issueTypes dropped on P
   delete (inputs as any).POLARIS_FIXPR_FILTER_ISSUETYPES
 })
 
+test('Test getFormattedCommandForPolaris - fix pr with filter confidence', () => {
+  process.env['GITHUB_EVENT_NAME'] = 'push'
+  delete (inputs as any).POLARIS_FIXPR_MAXCOUNT
+  delete (inputs as any).POLARIS_FIXPR_UPGRADE_GUIDANCE
+  delete (inputs as any).POLARIS_FIXPR_FILTER_SEVERITIES
+  Object.defineProperty(inputs, 'POLARIS_SERVER_URL', {value: 'server_url', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ACCESS_TOKEN', {value: 'access_token', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ASSESSMENT_TYPES', {value: 'SCA,SAST', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_ENABLED', {value: 'true', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_FILTER_CONFIDENCE', {value: 'High', configurable: true})
+  Object.defineProperty(inputs, 'GITHUB_TOKEN', {value: 'test-token', configurable: true})
+
+  const stp: BridgeToolsParameter = new BridgeToolsParameter(tempPath)
+  const resp = stp.getFormattedCommandForPolaris('blackduck-security-action')
+
+  const jsonString = fs.readFileSync(tempPath.concat(polaris_input_file), 'utf-8')
+  const jsonData = JSON.parse(jsonString)
+
+  expect(resp).not.toBeNull()
+  expect(jsonData.data.polaris.fixpr.filter.confidence).toBe('High')
+  expect(jsonData.data.polaris.fixpr.filter.severities).toBeUndefined()
+  expect(jsonData.data.polaris.fixpr.filter.issueTypes).toBeUndefined()
+
+  delete (inputs as any).POLARIS_FIXPR_FILTER_CONFIDENCE
+})
+
+test('Test getFormattedCommandForPolaris - fix pr filter confidence is normalized case-insensitively', () => {
+  process.env['GITHUB_EVENT_NAME'] = 'push'
+  Object.defineProperty(inputs, 'POLARIS_SERVER_URL', {value: 'server_url', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ACCESS_TOKEN', {value: 'access_token', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ASSESSMENT_TYPES', {value: 'SCA,SAST', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_ENABLED', {value: 'true', configurable: true})
+  Object.defineProperty(inputs, 'GITHUB_TOKEN', {value: 'test-token', configurable: true})
+
+  const stp: BridgeToolsParameter = new BridgeToolsParameter(tempPath)
+
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_FILTER_CONFIDENCE', {value: 'medium', configurable: true})
+  stp.getFormattedCommandForPolaris('blackduck-security-action')
+  expect(JSON.parse(fs.readFileSync(tempPath.concat(polaris_input_file), 'utf-8')).data.polaris.fixpr.filter.confidence).toBe('Medium')
+
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_FILTER_CONFIDENCE', {value: 'LOW', configurable: true})
+  stp.getFormattedCommandForPolaris('blackduck-security-action')
+  expect(JSON.parse(fs.readFileSync(tempPath.concat(polaris_input_file), 'utf-8')).data.polaris.fixpr.filter.confidence).toBe('Low')
+
+  delete (inputs as any).POLARIS_FIXPR_FILTER_CONFIDENCE
+})
+
+test('Test getFormattedCommandForPolaris - fix pr filter confidence omitted when input empty', () => {
+  process.env['GITHUB_EVENT_NAME'] = 'push'
+  Object.defineProperty(inputs, 'POLARIS_SERVER_URL', {value: 'server_url', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ACCESS_TOKEN', {value: 'access_token', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ASSESSMENT_TYPES', {value: 'SCA,SAST', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_ENABLED', {value: 'true', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_FILTER_CONFIDENCE', {value: '', configurable: true})
+  Object.defineProperty(inputs, 'GITHUB_TOKEN', {value: 'test-token', configurable: true})
+
+  const stp: BridgeToolsParameter = new BridgeToolsParameter(tempPath)
+  stp.getFormattedCommandForPolaris('blackduck-security-action')
+
+  const jsonData = JSON.parse(fs.readFileSync(tempPath.concat(polaris_input_file), 'utf-8'))
+  expect(jsonData.data.polaris.fixpr.enabled).toBe(true)
+  expect(jsonData.data.polaris.fixpr.filter).toBeUndefined()
+})
+
+test('Test getFormattedCommandForPolaris - fix pr filter combines confidence with severities and issueTypes', () => {
+  process.env['GITHUB_EVENT_NAME'] = 'push'
+  Object.defineProperty(inputs, 'POLARIS_SERVER_URL', {value: 'server_url', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ACCESS_TOKEN', {value: 'access_token', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ASSESSMENT_TYPES', {value: 'SCA,SAST', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_ENABLED', {value: 'true', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_FILTER_SEVERITIES', {value: 'CRITICAL,HIGH', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_FILTER_ISSUETYPES', {value: 'sast', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_FILTER_CONFIDENCE', {value: 'Low', configurable: true})
+  Object.defineProperty(inputs, 'GITHUB_TOKEN', {value: 'test-token', configurable: true})
+
+  const stp: BridgeToolsParameter = new BridgeToolsParameter(tempPath)
+  stp.getFormattedCommandForPolaris('blackduck-security-action')
+
+  const jsonData = JSON.parse(fs.readFileSync(tempPath.concat(polaris_input_file), 'utf-8'))
+  expect(jsonData.data.polaris.fixpr.filter.severities).toEqual(['CRITICAL', 'HIGH'])
+  expect(jsonData.data.polaris.fixpr.filter.issueTypes).toEqual(['sast'])
+  expect(jsonData.data.polaris.fixpr.filter.confidence).toBe('Low')
+
+  delete (inputs as any).POLARIS_FIXPR_FILTER_SEVERITIES
+  delete (inputs as any).POLARIS_FIXPR_FILTER_ISSUETYPES
+  delete (inputs as any).POLARIS_FIXPR_FILTER_CONFIDENCE
+})
+
+test('Test getFormattedCommandForPolaris - fix pr with invalid filter confidence throws error', () => {
+  process.env['GITHUB_EVENT_NAME'] = 'push'
+  Object.defineProperty(inputs, 'POLARIS_SERVER_URL', {value: 'server_url', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ACCESS_TOKEN', {value: 'access_token', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ASSESSMENT_TYPES', {value: 'SCA', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_ENABLED', {value: 'true', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_FILTER_CONFIDENCE', {value: 'Critical', configurable: true})
+  Object.defineProperty(inputs, 'GITHUB_TOKEN', {value: 'test-token', configurable: true})
+
+  const stp: BridgeToolsParameter = new BridgeToolsParameter(tempPath)
+
+  expect(() => stp.getFormattedCommandForPolaris('blackduck-security-action')).toThrow('Invalid value for polaris_fixpr_filter_confidence')
+
+  delete (inputs as any).POLARIS_FIXPR_FILTER_CONFIDENCE
+})
+
+test('Test getFormattedCommandForPolaris - fix pr filter confidence dropped on PR event', () => {
+  process.env['GITHUB_EVENT_NAME'] = 'pull_request'
+  Object.defineProperty(inputs, 'POLARIS_SERVER_URL', {value: 'server_url', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ACCESS_TOKEN', {value: 'access_token', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_APPLICATION_NAME', {value: 'POLARIS_APPLICATION_NAME', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_PROJECT_NAME', {value: 'POLARIS_PROJECT_NAME', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ASSESSMENT_TYPES', {value: 'SCA,SAST', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_ENABLED', {value: 'true', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_FILTER_CONFIDENCE', {value: 'High', configurable: true})
+  Object.defineProperty(inputs, 'GITHUB_TOKEN', {value: 'test-token', configurable: true})
+
+  const stp: BridgeToolsParameter = new BridgeToolsParameter(tempPath)
+  stp.getFormattedCommandForPolaris('blackduck-security-action')
+
+  const jsonData = JSON.parse(fs.readFileSync(tempPath.concat(polaris_input_file), 'utf-8'))
+  expect(jsonData.data.polaris.fixpr).toBeUndefined()
+
+  delete (inputs as any).POLARIS_FIXPR_FILTER_CONFIDENCE
+})
+
 test('Polaris FixPR should set project.directory when not explicitly provided', () => {
   // Mock isPullRequestEvent to return false (non-PR context)
   const isPRSpy = jest.spyOn(utility, 'isPullRequestEvent').mockReturnValue(false)
