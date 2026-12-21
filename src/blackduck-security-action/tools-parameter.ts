@@ -3,7 +3,7 @@ import path from 'path'
 import {debug, info} from '@actions/core'
 import {isNullOrEmptyValue, validateBlackduckFailureSeverities, validateCoverityInstallDirectoryParam} from './validators'
 import * as inputs from './inputs'
-import {Polaris, PolarisFixPrData, PolarisFixPrFilterData} from './input-data/polaris'
+import {Polaris, PolarisFixPrData, PolarisFixPrFilterData, POLARIS_FIXPR_FILTER_CONFIDENCE} from './input-data/polaris'
 import {InputData} from './input-data/input-data'
 import {Coverity, CoverityDetect} from './input-data/coverity'
 import {BlackDuckSCA, BLACKDUCKSCA_SCAN_FAILURE_SEVERITIES, BlackDuckDetect, BlackDuckFixPrData} from './input-data/blackduck'
@@ -794,10 +794,20 @@ export class BridgeToolsParameter {
     // Set filter.issueTypes if provided by user (Bridge CLI defaults to polaris.assessment.types, case-insensitive)
     const issueTypes = parseCommaSeparatedList(inputs.POLARIS_FIXPR_FILTER_ISSUETYPES)
 
-    if (severities.length > 0 || issueTypes.length > 0) {
+    // Set filter.confidence if provided by user (Bridge CLI default: High), matched case-insensitively
+    let confidence: POLARIS_FIXPR_FILTER_CONFIDENCE | undefined
+    if (inputs.POLARIS_FIXPR_FILTER_CONFIDENCE) {
+      confidence = Object.values(POLARIS_FIXPR_FILTER_CONFIDENCE).find(value => value.toLowerCase() === inputs.POLARIS_FIXPR_FILTER_CONFIDENCE.toLowerCase())
+      if (!confidence) {
+        throw new Error(constants.INVALID_VALUE_ERROR.concat(constants.POLARIS_FIXPR_FILTER_CONFIDENCE_KEY))
+      }
+    }
+
+    if (severities.length > 0 || issueTypes.length > 0 || confidence) {
       polarisFixPrData.filter = {
         ...(severities.length > 0 && {severities}),
-        ...(issueTypes.length > 0 && {issueTypes})
+        ...(issueTypes.length > 0 && {issueTypes}),
+        ...(confidence && {confidence})
       }
     }
 
