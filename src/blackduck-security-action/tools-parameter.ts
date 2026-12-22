@@ -794,10 +794,14 @@ export class BridgeToolsParameter {
     // Set filter.issueTypes if provided by user (Bridge CLI defaults to polaris.assessment.types, case-insensitive)
     const issueTypes = parseCommaSeparatedList(inputs.POLARIS_FIXPR_FILTER_ISSUETYPES)
 
-    if (severities.length > 0 || issueTypes.length > 0) {
+    // Set filter.confidence if provided by user (Bridge CLI default: ["High"], SAST only, case-insensitive)
+    const confidence = parseCommaSeparatedList(inputs.POLARIS_FIXPR_FILTER_CONFIDENCE)
+
+    if (severities.length > 0 || issueTypes.length > 0 || confidence.length > 0) {
       polarisFixPrData.filter = {
-        ...(severities.length > 0 && {severities}),
-        ...(issueTypes.length > 0 && {issueTypes})
+        ...(severities.length > 0 && {severities: severities}),
+        ...(issueTypes.length > 0 && {issueTypes: issueTypes}),
+        ...(confidence.length > 0 && {confidence: confidence})
       }
     }
 

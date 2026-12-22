@@ -1965,6 +1965,33 @@ test('Test getFormattedCommandForPolaris - fix pr filter omitted when new filter
   delete (inputs as any).POLARIS_FIXPR_FILTER_ISSUETYPES
 })
 
+test('Test getFormattedCommandForPolaris - fix pr filter includes confidence when it is the only filter input', () => {
+  process.env['GITHUB_EVENT_NAME'] = 'push'
+  delete (inputs as any).POLARIS_FIXPR_MAXCOUNT
+  delete (inputs as any).POLARIS_FIXPR_UPGRADE_GUIDANCE
+  delete (inputs as any).POLARIS_FIXPR_FILTER_SEVERITIES
+  delete (inputs as any).POLARIS_FIXPR_FILTER_ISSUETYPES
+  Object.defineProperty(inputs, 'POLARIS_SERVER_URL', {value: 'server_url', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ACCESS_TOKEN', {value: 'access_token', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_ASSESSMENT_TYPES', {value: 'SCA', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_ENABLED', {value: 'true', configurable: true})
+  Object.defineProperty(inputs, 'POLARIS_FIXPR_FILTER_CONFIDENCE', {value: 'High, Medium', configurable: true})
+  Object.defineProperty(inputs, 'GITHUB_TOKEN', {value: 'test-token', configurable: true})
+
+  const stp: BridgeToolsParameter = new BridgeToolsParameter(tempPath)
+  stp.getFormattedCommandForPolaris('blackduck-security-action')
+
+  const jsonString = fs.readFileSync(tempPath.concat(polaris_input_file), 'utf-8')
+  const jsonData = JSON.parse(jsonString)
+  const filter = jsonData.data.polaris.fixpr.filter
+
+  expect(filter).toEqual({confidence: ['High', 'Medium']})
+  expect(filter.severities).toBeUndefined()
+  expect(filter.issueTypes).toBeUndefined()
+
+  delete (inputs as any).POLARIS_FIXPR_FILTER_CONFIDENCE
+})
+
 test('Test getFormattedCommandForPolaris - fix pr filter combines severities and issueTypes', () => {
   process.env['GITHUB_EVENT_NAME'] = 'push'
   delete (inputs as any).POLARIS_FIXPR_MAXCOUNT
